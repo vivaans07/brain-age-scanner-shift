@@ -1,0 +1,80 @@
+# Do brain age intervals stay honest at a new hospital?
+
+Brain age models predict a person's age from an MRI scan. The gap between predicted and real age is used as a marker of brain health. A responsible model should give a range, not a single number: "this brain looks 31 to 42 years old, with 90% confidence." Conformal prediction gives that guarantee, but only if new scans come from the same distribution as the scans used to calibrate it.
+
+Hospitals use different scanners. This project measures how badly a 90% brain age interval breaks when it is moved to a scanner it has never seen, and compares the cheapest ways to repair it.
+
+![Headline figure](results/fig_headline.png)
+
+## Key findings
+
+Leave-one-site-out across 17 ABIDE sites (healthy controls only, 20 random splits per site):
+
+| What | Average coverage | Worst site | Typical width |
+|---|---|---|---|
+| Familiar scanners (sanity check) | 90.3% | 88.9% | 11.2 years |
+| Unseen scanner, no fix | **86.6%** | **61.6%** | 11.6 years |
+| Reweight with unlabeled scans from the new site | 87.9% to 91.0% | 64% to 74% | up to 26% of intervals become infinite |
+| Shift by the mean error of 5 local healthy scans | 90.4% | 67.4% | 11.2 years |
+| Recalibrate on 10 local healthy scans | 89.8% | **85.0%** | 13.1 years |
+
+1. **The guarantee quietly breaks.** At 5 of 17 unseen sites, fewer than 80% of healthy people fall inside a "90%" interval. Nothing in the model's output warns you.
+2. **Most of the damage is a scanner offset.** At Yale, OHSU and KKI, coverage was 72%, 71% and 80%. Shifting predictions by the average error of just 5 healthy local scans brought them to 98%, 98% and 94%.
+3. **Label-free reweighting is not enough.** Weighted conformal prediction assumes the scanner changes which brains you see, not what a brain's measurements mean. A new scanner changes the measurements themselves, so the assumption fails. Reweighting only raises coverage by making intervals infinite for many scans (see `results/fig_reweighting_tradeoff.png`).
+4. **10 local healthy scans are enough to recalibrate.** With 10 healthy controls from the new site, the worst site recovers from 62% to 85%, and to 88% or better with 15 to 20. Normative brain charts usually ask for about 30 site-matched controls. The cost is width: intervals grow from about 11 to 13 years.
+5. **Ages over 30 are under-covered everywhere (about 53%),** even on familiar scanners, because ABIDE has few adults over 30. The guarantee is about the average person, and it can fail badly for a minority age group. This is the most important limitation and the next thing to fix.
+
+## Why it matters for clinical AI
+
+Models are trained at a few hospitals and deployed at many. A model's uncertainty estimate is only useful if it is still correct at the new hospital. This project shows a simple monitoring and repair recipe: collect a small set of healthy local scans when a model goes live at a new site, check coverage, and recalibrate on those scans rather than on patients.
+
+The patients matter here. Age labels are free at any hospital, but clinic scans come from patients, and their brain age gap is exactly the signal you want to keep. Recalibrating on patients would absorb that signal into the "site correction." In ABIDE the autism group shows almost no brain age gap (about half a year younger than controls), so that stress test is close to null here (`results/summary.md`). A real test needs a cohort with a strong signal, such as Alzheimer's disease (ADNI or OASIS-3).
+
+## Data
+
+[ABIDE I](https://fcon_1000.projects.nitrc.org/indi/abide/), downloaded from the public INDI bucket on AWS: 1,112 people from 20 sites, ages 6 to 64. I used the FreeSurfer 5.1 outputs that ABIDE Preprocessed provides. After removing scans that ABIDE's quality raters marked as failed, 967 scans remain, 514 of them healthy controls. Sites with at least 15 healthy controls (17 of 20) serve as held-out test sites.
+
+ABIDE data is shared under CC BY-NC-SA 3.0 and is not redistributed in this repo. `scripts/download_abide.py` fetches it. No account is needed.
+
+## Method
+
+1. **Features:** 220 numbers per scan from FreeSurfer: cortical thickness, gray matter volume and surface area for 34 regions per hemisphere, subcortical volumes and global volumes.
+2. **Brain age model:** ridge regression on log-transformed features, predicting log(age). It is off by 3.0 years on average under random cross-validation and 3.3 years when the test site is unseen (age range 6 to 64).
+3. **Intervals:** split conformal prediction on the log-age scale, so the interval is wider in years for older people. The training pool is split 50/30/20 into fitting, calibration and a familiar-site check.
+4. **Leave one site out:** for each of 17 sites, train and calibrate on the other 19 sites, then measure coverage on that site's healthy controls. Each experiment is repeated over 20 random splits.
+5. **Age-matched check:** for each target scan, the familiar-site scan closest in age. This separates "the new site has unusual ages" from "the new site has a different scanner."
+6. **Fixes compared:**
+   - **Reweighting (label-free):** a logistic regression tells source scans from unlabeled scans of the new site (patients included), using 10 principal components of the features as the embedding. The odds become weights on the calibration scores (Tibshirani et al., 2019). I swept the regularization strength and report effective sample size.
+   - **Local shift:** subtract the mean error on k healthy local scans and keep the source interval width.
+   - **Local recalibration:** use k healthy local scans as the whole calibration set. Below 9 scans a 90% conformal interval is infinite by construction.
+   - **Hybrid:** local shift plus reweighted width.
+7. **Metrics:** coverage at the held-out site (macro-averaged across sites, plus the worst site and a Wilson 95% interval per site), interval width, coverage by age band and sex, effective sample size of the weights, and the patient stress test.
+
+## Repo layout
+
+```
+brainage/features.py      FreeSurfer stats -> feature table, QC filtering
+brainage/model.py         ridge brain age model and the scan embedding
+brainage/conformal.py     split, weighted and local conformal methods; Wilson CIs
+brainage/experiment.py    leave-one-site-out experiment and all fixes
+scripts/                  download, build features, run, summarize
+results/summary.md        all tables
+results/*.png             figures
+```
+
+Reproduce everything with `pip install -r requirements.txt && ./run_all.sh` (about 5 minutes on a laptop CPU, no GPU).
+
+## Limitations and next steps
+
+- **Features, not images.** The model uses FreeSurfer summaries rather than a 3D CNN on raw scans, so it ran on a CPU. A CNN would lower error, and its embedding is the natural input for reweighting. That is the next step on a GPU.
+- **Age-conditional coverage.** Conformalized quantile regression, or calibrating within age bands, should fix the under-coverage over age 30.
+- **Small sites.** Many ABIDE sites have 15 to 30 healthy scans, so per-site coverage is noisy. OpenBHB (71 sites, 5,330 controls) would give tighter estimates.
+- **Site equals scanner plus protocol plus population.** ABIDE sites differ in more than hardware. The age-matched check separates age effects, but not every other difference.
+- **Patient arm.** The autism comparison is close to null; Alzheimer's data (ADNI, OASIS-3) is needed for a real disease test.
+
+## Related work
+
+- Ernsting et al., 2023: conformal brain age intervals, calibration assumed to match test data. [arXiv:2302.05304](https://arxiv.org/abs/2302.05304)
+- Lambert et al., MICCAI 2024: weighted conformal with latent-feature density ratios, applied to brain tumor volume.
+- Tibshirani, Barber, Candès and Ramdas, 2019: conformal prediction under covariate shift.
+- Di Martino et al., 2014: the ABIDE dataset.

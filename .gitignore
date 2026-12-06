@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# ABIDE data is not redistributed here; scripts/download_abide.py fetches it.
+data/
+raw/

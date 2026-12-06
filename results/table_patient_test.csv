@@ -1,0 +1,5 @@
+recalibrated_on,group,mean_gap_years,share_outside_healthy_interval
+healthy controls,autism,-0.715,0.096
+healthy controls,control,-0.192,0.093
+patients,autism,-0.305,0.093
+patients,control,0.064,0.095
