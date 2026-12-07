@@ -36,6 +36,8 @@ Three follow-up questions, written up in plain language in [docs/second_stage.md
 
 - **What if disease changes the brain, not the number?** Applying disease to the measurements shows the model sees two thirds of an aging-like change but only about a year of severe Alzheimer's-like atrophy. Across every disease type, the patient-calibration error follows one line: 5.1% of age per unit of (share sick x years the model sees), r = 0.998. See [docs/disease_patterns.md](docs/disease_patterns.md).
 
+- **A recipe a hospital could run.** `calibrate_new_site` takes whatever local data exists (healthy scans, patients, or nothing), picks the method the evidence supports and logs each decision in plain words. See [docs/new_site_recipe.md](docs/new_site_recipe.md).
+
 ![Scan count](results/deep/fig_scan_count.png)
 
 ## Why it matters for clinical AI
@@ -79,6 +81,8 @@ brainage/simulate.py      simulated hospitals with known truth, to check the gua
 docs/simulation_check.md  write-up of that check
 brainage/disease.py       disease applied to brain measurements (faster aging, regional atrophy)
 docs/disease_patterns.md  write-up of the disease-pattern check
+brainage/recipe.py        calibrate_new_site: one call for a new hospital
+docs/new_site_recipe.md   write-up and walkthrough on held-out sites
 tests/                    checks of the statistical building blocks (python -m pytest -q)
 scripts/                  download, build features, run, summarize
 results/summary.md        all tables

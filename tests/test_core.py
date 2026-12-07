@@ -73,3 +73,23 @@ def test_two_group_model_recovers_offset_with_strong_disease():
     sick = rng.random(400) < 0.4
     r = b + rng.normal(0, sig, 400) - 0.5 * sick
     assert abs(offset_mixture_em(r, sig) - b) < 0.04
+
+
+DATA = Path(__file__).resolve().parents[1] / "data" / "features.csv"
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="needs data/features.csv (run_all.sh builds it)")
+def test_recipe_runs_every_branch():
+    import pandas as pd
+    from brainage.features import feature_columns
+    from brainage.recipe import calibrate_new_site
+    df = pd.read_csv(DATA)
+    F = feature_columns(df)
+    ctl = df[df.control]
+    src, tgt = ctl[ctl.site != "NYU"], ctl[ctl.site == "NYU"]
+    pat = df[(df.site == "NYU") & ~df.control]
+    for kw in [{}, {"patients": pat}, {"healthy": tgt.iloc[:3]}, {"healthy": tgt.iloc[:8]},
+               {"healthy": tgt.iloc[:25]}]:
+        cal = calibrate_new_site(src, F, **kw)
+        lo, hi = cal.interval(tgt.iloc[30:][F].values)
+        assert np.all(lo < hi) and cal.log

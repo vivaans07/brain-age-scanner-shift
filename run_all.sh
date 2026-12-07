@@ -11,3 +11,4 @@ python scripts/run_deep.py all 200
 python scripts/summarize_deep.py
 python scripts/run_simulation.py
 python scripts/run_disease_patterns.py
+python scripts/new_site_demo.py
