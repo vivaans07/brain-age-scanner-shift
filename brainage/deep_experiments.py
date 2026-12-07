@@ -181,7 +181,12 @@ def patient_offsets(r, e):
     }
 
 
-def run_patient_calibration(df, n_draws=200, seed=0):
+def run_patient_calibration(df, n_draws=200, seed=0, disease="uniform", severities=None):
+    """disease: "uniform" adds years to the model's output; "aging" and "atrophy"
+    change the brain measurements (see disease.py). severities: years for
+    uniform/aging, fraction lost for atrophy."""
+    from .disease import age_slopes, aging_pattern, atrophy
+    sev = severities or {"uniform": D_GRID, "aging": D_GRID, "atrophy": [0.05, 0.10, 0.20]}[disease]
     F = feature_columns(df)
     rows = []
     for t in targets_of(df):
@@ -193,17 +198,28 @@ def run_patient_calibration(df, n_draws=200, seed=0):
         ctl = df[df.control]
         src, tgt = ctl[ctl.site != t], ctl[ctl.site == t]
         fit0 = SourceFit(src, F, seed=s0, age_bias=False)
+        slopes = age_slopes(src, F) if disease == "aging" else None
         a_c, a_p = tgt.age.values, pat.age.values
-        p_c, p_p0 = fit0.predict_log(tgt[F].values), fit0.predict_log(pat[F].values)
+        Xp = pat[F].values
+        p_c, p_p0 = fit0.predict_log(tgt[F].values), fit0.predict_log(Xp)
         r_c = np.log(a_c) - p_c
         b_true = r_c.mean()                 # offset as seen on all healthy controls
         q = offset_aware_threshold(fit0.e, fit0.e, K_HEALTHY, ALPHA, rng=rng)
-        for pi in PI_GRID:
-            for dd in (D_GRID if pi > 0 else [0.0]):
+        for dd in sev:
+            if disease == "uniform":
+                p_sick = np.log(np.exp(p_p0) + dd)
+            elif disease == "aging":
+                p_sick = fit0.predict_log(aging_pattern(Xp, F, a_p, slopes, dd))
+            else:
+                p_sick = fit0.predict_log(atrophy(Xp, F, dd))
+            # how many years the model actually sees, averaged over patients
+            seen = float(np.mean(np.exp(p_sick) - np.exp(p_p0)))
+            for pi in PI_GRID:
+                if pi == 0 and dd != sev[0]:
+                    continue
                 for d in range(n_draws):
                     sick = rng.random(len(a_p)) < pi
-                    # disease: the scan looks dd years older than the brain it came from
-                    p_p = np.where(sick, np.log(np.exp(p_p0) + dd), p_p0)
+                    p_p = np.where(sick, p_sick, p_p0)
                     r_p = np.log(a_p) - p_p
                     hc = rng.permutation(len(a_c))
                     ests = {"no fix": 0.0,
@@ -216,12 +232,15 @@ def run_patient_calibration(df, n_draws=200, seed=0):
                         # brain age gap after the offset fix, in years: corrected brain age - age
                         gap = np.exp(p_p + b) - a_p
                         rows.append(dict(
-                            site=t, pi=pi, disease_years=dd, draw=d, method=name,
-                            n_patients=len(a_p), n_sick=int(sick.sum()),
+                            site=t, disease=disease, pi=pi, severity=dd if pi > 0 else 0.0,
+                            years_seen_by_model=seen if pi > 0 else 0.0,
+                            draw=d, method=name, n_patients=len(a_p), n_sick=int(sick.sum()),
                             offset_error=b - b_true,
                             control_coverage=((lo_c <= a_c[test_c]) & (a_c[test_c] <= hi_c)).mean(),
                             # flagged: brain looks older than the interval allows
                             sick_flagged=(a_p[sick] < lo_p[sick]).mean() if sick.any() else np.nan,
+                            sick_flagged_either_way=((a_p[sick] < lo_p[sick]) | (a_p[sick] > hi_p[sick])).mean()
+                            if sick.any() else np.nan,
                             healthy_patient_flagged=(a_p[~sick] < lo_p[~sick]).mean() if (~sick).any() else np.nan,
                             gap_sick=gap[sick].mean() if sick.any() else np.nan,
                             gap_healthy_patients=gap[~sick].mean() if (~sick).any() else np.nan))
