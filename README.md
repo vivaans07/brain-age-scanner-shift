@@ -38,6 +38,8 @@ Three follow-up questions, written up in plain language in [docs/second_stage.md
 
 - **A recipe a hospital could run.** `calibrate_new_site` takes whatever local data exists (healthy scans, patients, or nothing), picks the method the evidence supports and logs each decision in plain words. See [docs/new_site_recipe.md](docs/new_site_recipe.md).
 
+- **Would a stronger model fix it?** No. Kernel SVR and gradient boosting fit familiar sites as well as ridge but their error grows about 30% at new sites (ridge: 17%), they shift more and pull harder toward the mean age. Quantile regression (CQR) over-covers the young with intervals 40% wider and still covers adults over 30 less well than the age-corrected inversion. See [docs/model_comparison.md](docs/model_comparison.md).
+
 ![Scan count](results/deep/fig_scan_count.png)
 
 ## Why it matters for clinical AI
@@ -83,6 +85,9 @@ brainage/disease.py       disease applied to brain measurements (faster aging, r
 docs/disease_patterns.md  write-up of the disease-pattern check
 brainage/recipe.py        calibrate_new_site: one call for a new hospital
 docs/new_site_recipe.md   write-up and walkthrough on held-out sites
+brainage/models.py        kernel SVR, gradient boosting, ensemble, quantile models
+scripts/run_models.py     model comparison and CQR over held-out sites
+docs/model_comparison.md  write-up: stronger models and quantile regression
 tests/                    checks of the statistical building blocks (python -m pytest -q)
 scripts/                  download, build features, run, summarize
 results/summary.md        all tables

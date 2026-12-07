@@ -297,3 +297,114 @@ def run_age_fair(df, n_draws=50, seed=0, k=K_HEALTHY):
     out = pd.DataFrame(rows)
     out.attrs["source_band_counts"] = n_band.tolist()
     return out
+
+
+# ---------------------------------------------------------------------------
+# Stronger models and CQR
+# ---------------------------------------------------------------------------
+MODEL_NAMES = ["ridge", "kernel SVR", "gradient boosting", "ridge + boosting average"]
+
+
+def _oof(make_fn, X, y, groups=None, seed=0, n=5):
+    from sklearn.model_selection import GroupKFold, KFold
+    out = np.empty(len(y))
+    split = GroupKFold(n).split(X, groups=groups) if groups is not None else \
+        KFold(n, shuffle=True, random_state=seed).split(X)
+    for tr, te in split:
+        out[te] = make_fn().fit(X[tr], y[tr]).predict(X[te])
+    return out
+
+
+def run_models(df, n_draws=50, seed=0, k=K_HEALTHY):
+    """For each point model: accuracy at familiar vs new sites, how much sites
+    shift it, how strongly it pulls toward the mean age, and coverage with no fix
+    and with the k-scan shift + 90/90 margin."""
+    from .models import make
+    F = feature_columns(df)
+    rows = []
+    for t in targets_of(df):
+        s0 = zlib.crc32(t.encode()) % 997 + seed
+        ctl = df[df.control]
+        src, tgt = ctl[ctl.site != t], ctl[ctl.site == t]
+        X, y, g = src[F].values, np.log(src.age.values), src.site.values
+        a = tgt.age.values
+        for name in MODEL_NAMES:
+            rng = np.random.default_rng(s0)
+            mk = lambda: make(name)
+            m = mk().fit(X, y)
+            p = m.predict(tgt[F].values)
+            r_rand = y - _oof(mk, X, y, seed=s0)          # familiar-site errors
+            r_site = y - _oof(mk, X, y, groups=g)          # new-site errors (source)
+            # noise after removing each source site's own offset
+            e = r_site - pd.Series(r_site).groupby(g).transform("mean").values
+            r_t = np.log(a) - p
+            q_nofix = split_threshold(r_rand, ALPHA)
+            q_pac = offset_aware_threshold(e, e, k, ALPHA, delta=DELTA, rng=rng)
+            covs, widths = [], []
+            for d in range(n_draws):
+                perm = rng.permutation(len(a))
+                loc, te = perm[:k], perm[k:]
+                b = r_t[loc].mean()
+                lo, hi = np.exp(p[te] + b - q_pac), np.exp(p[te] + b + q_pac)
+                covs.append(((lo <= a[te]) & (a[te] <= hi)).mean())
+                widths.append(np.median(hi - lo))
+            # pull toward the mean age: slope of error on log age within sites
+            Lc = np.log(src.age.values) - pd.Series(np.log(src.age.values)).groupby(g).transform("mean").values
+            rc = r_site - pd.Series(r_site).groupby(g).transform("mean").values
+            rows.append(dict(
+                site=t, model=name,
+                mae_familiar=np.mean(np.abs(np.exp(y) - np.exp(y - r_rand))),
+                mae_new_site=np.mean(np.abs(a - np.exp(p))),
+                site_offset=abs(r_t.mean()),
+                pull_to_mean=(Lc @ rc) / (Lc @ Lc),
+                coverage_no_fix=((np.exp(p - q_nofix) <= a) & (a <= np.exp(p + q_nofix))).mean(),
+                coverage_shift_90_90=np.mean(covs),
+                width_shift_90_90=np.median(widths)))
+        print(t, flush=True)
+    return pd.DataFrame(rows)
+
+
+def run_cqr(df, n_draws=50, seed=0, k=K_HEALTHY):
+    """Conformalized quantile regression (Romano et al. 2019) with the k-scan
+    site shift, scored by true-age band, next to the age-corrected inversion."""
+    from .models import make, make_quantile
+    F = feature_columns(df)
+    rows = []
+    for t in targets_of(df):
+        s0 = zlib.crc32(t.encode()) % 997 + seed
+        rng = np.random.default_rng(s0)
+        ctl = df[df.control]
+        src, tgt = ctl[ctl.site != t], ctl[ctl.site == t]
+        if len(tgt) - k < MIN_TEST_AFTER_K:
+            continue
+        X, y, g = src[F].values, np.log(src.age.values), src.site.values
+        a, Xt = tgt.age.values, tgt[F].values
+        lo_m = lambda: make_quantile(ALPHA / 2)
+        hi_m = lambda: make_quantile(1 - ALPHA / 2)
+        md_m = lambda: make_quantile(0.5)
+        lo_oof, hi_oof, md_oof = _oof(lo_m, X, y, g), _oof(hi_m, X, y, g), _oof(md_m, X, y, g)
+        # remove each source site's offset (measured on the median) before scoring,
+        # since at the new site the offset is removed by the local scans
+        off = pd.Series(y - md_oof).groupby(g).transform("mean").values
+        score = np.maximum(lo_oof + off - y, y - hi_oof - off)
+        lo_t, hi_t, md_t = lo_m().fit(X, y).predict(Xt), hi_m().fit(X, y).predict(Xt), md_m().fit(X, y).predict(Xt)
+        r_md = np.log(a) - md_t
+        n_loc = k
+        # same offset-error margin as the other methods: score of |e0 - ebar|
+        e_md = (y - md_oof) - off
+        extra = offset_aware_threshold(e_md, e_md, n_loc, ALPHA, rng=rng) - split_threshold(e_md, ALPHA)
+        q = split_threshold(score, ALPHA) + max(extra, 0.0)
+        fit = SourceFit(src, F, seed=s0)
+        r_adj = np.log(a) - fit.predict_log(Xt) - fit.g(a)
+        q_single = offset_aware_threshold(fit.e, fit.e, k, ALPHA, rng=rng)
+        p_r = fit.predict_log(Xt)
+        for d in range(n_draws):
+            perm = rng.permutation(len(a))
+            loc, te = perm[:k], perm[k:]
+            b = r_md[loc].mean()
+            rows.append(dict(site=t, draw=d, method="CQR (boosting quantiles) + shift",
+                             **_summ(a[te], np.exp(lo_t[te] + b - q), np.exp(hi_t[te] + b + q))))
+            rows.append(dict(site=t, draw=d, method="age-corrected inversion (ridge) + shift",
+                             **_summ(a[te], *invert(p_r[te], fit, r_adj[loc].mean(), q_single))))
+        print(t, flush=True)
+    return pd.DataFrame(rows)

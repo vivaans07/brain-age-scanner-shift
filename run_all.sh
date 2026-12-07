@@ -12,3 +12,6 @@ python scripts/summarize_deep.py
 python scripts/run_simulation.py
 python scripts/run_disease_patterns.py
 python scripts/new_site_demo.py
+OMP_NUM_THREADS=1 python scripts/run_models.py models 100
+OMP_NUM_THREADS=1 python scripts/run_models.py cqr 100
+python scripts/summarize_models.py
