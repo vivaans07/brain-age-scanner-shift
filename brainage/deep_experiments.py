@@ -109,6 +109,13 @@ def run_scan_count(df, n_draws=100, seed=0):
                     switched = False
                 add("shift, 90/90 guarantee, adaptive", k, d, lo, hi, te)
                 rows[-1]["switched"] = switched
+                # plus spread check: widen if the local scans scatter more than training scans
+                f_used, e_used = (fit, fit.e) if switched else (fit0, fit0.e)
+                rr = r_adj[loc] if switched else r_raw[loc]
+                ratio = max(1.0, rr.std(ddof=1) / e_used.std()) if k >= 5 else 1.0
+                qq = q_pac_g if switched else q_pac
+                add("shift, 90/90, adaptive + spread check", k, d,
+                    *invert(p[te], f_used, rr.mean(), qq * ratio), te)
                 q_loc = split_threshold(r_raw[loc], ALPHA)
                 add("local scans only", k, d, *invert(p[te], fit0, 0.0, q_loc), te)
                 sl = np.sort(np.abs(r_raw[loc]))

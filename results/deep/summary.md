@@ -17,8 +17,9 @@ Local-only calibration needs 22 scans before it can promise 90% coverage with 90
 | shift, 90/90 guarantee                    |   92.8 |    71.6 |                       17.6 |                         18.8 |                 12.3 |
 | shift, 90/90 guarantee, adaptive          |   94.4 |    83.6 |                       11   |                         18.8 |                 12.8 |
 | shift, 90/90 guarantee, age-corrected     |   94.5 |    85   |                        9.6 |                         18.8 |                 18.2 |
-| local scans only                          |  100   |   100   |                        0   |                         18.8 |                inf   |
+| shift, 90/90, adaptive + spread check     |   95.4 |    87.9 |                        8.3 |                         18.8 |                 13.3 |
 | local scans only, 90/90 guarantee         |  100   |   100   |                        0   |                         18.8 |                inf   |
+| local scans only                          |  100   |   100   |                        0   |                         18.8 |                inf   |
 
 ### k = 10 local healthy scans (17 sites, 200 random draws of the local scans per site)
 
@@ -31,6 +32,7 @@ Local-only calibration needs 22 scans before it can promise 90% coverage with 90
 | shift, 90/90 guarantee                    |   92   |    71.6 |                       22.2 |                         25.4 |                 11.2 |
 | shift, 90/90 guarantee, adaptive          |   94   |    77.5 |                       11.7 |                         25.4 |                 11.9 |
 | shift, 90/90 guarantee, age-corrected     |   93.6 |    79.5 |                       13.1 |                         25.4 |                 16   |
+| shift, 90/90, adaptive + spread check     |   94.6 |    80   |                       10.3 |                         25.4 |                 12.4 |
 | local scans only                          |   90.7 |    89.8 |                       25.2 |                         25.4 |                 13.2 |
 | local scans only, 90/90 guarantee         |  100   |   100   |                        0   |                         25.4 |                inf   |
 

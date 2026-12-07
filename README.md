@@ -32,6 +32,8 @@ Three follow-up questions, written up in plain language in [docs/second_stage.md
 - **Can a hospital calibrate on its own patients?** Yes, until about 40% of them have the disease: matching the upper quartile of patient errors gets within 1 point of healthy-volunteer coverage. Past half diseased, no label-free method can separate the disease from the scanner.
 - **Can intervals be fair across ages?** Over-30 coverage rises from 52% to 86% by correcting the model's pull toward the mean age inside the interval, at the cost of wider adult intervals. Binning by predicted age only reaches 57%.
 
+- **Do the guarantees hold?** On 2,000 simulated hospitals per setting with known truth, the 90/90 margin keeps its promise when noise matches the training sites, but real sites' noise widths vary 0.45x to 1.72x and then a quarter of hospitals fall short. A spread check from the same local scans halves that; only 22-scan local calibration holds in every setting. See [docs/simulation_check.md](docs/simulation_check.md).
+
 ![Scan count](results/deep/fig_scan_count.png)
 
 ## Why it matters for clinical AI
@@ -71,6 +73,9 @@ brainage/deep.py          second stage: offset + age-bias model, guarantees, int
 brainage/deep_experiments.py  scan-count, patient-calibration and age-fair experiments
 pilots/                   exploratory pilots that motivated the second stage
 docs/second_stage.md      plain-language write-up of the second stage
+brainage/simulate.py      simulated hospitals with known truth, to check the guarantees
+docs/simulation_check.md  write-up of that check
+tests/                    checks of the statistical building blocks (python -m pytest -q)
 scripts/                  download, build features, run, summarize
 results/summary.md        all tables
 results/*.png             figures

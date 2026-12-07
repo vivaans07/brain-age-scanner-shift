@@ -1,0 +1,121 @@
+scenario,k,method,average_coverage,share_hospitals_below_90,share_hospitals_below_85,worst_5pct
+same noise as training sites,3,"shift, source width",0.84132965,0.873,0.36,0.6599375000000001
+same noise as training sites,3,"shift, average guarantee",0.891247325,0.295,0.1555,0.761995
+same noise as training sites,3,"shift, 90/90 guarantee",0.9325190250000001,0.114,0.054,0.84321
+same noise as training sites,3,"shift, 90/90 + local spread check",0.9325190250000001,0.114,0.054,0.84321
+same noise as training sites,3,local scans only,1.0,0.0,0.0,1.0
+same noise as training sites,3,"local scans only, 90/90",1.0,0.0,0.0,1.0
+same noise as training sites,5,"shift, source width",0.86361685,0.8445,0.2645,0.7641475
+same noise as training sites,5,"shift, average guarantee",0.8969266499999999,0.2855,0.0985,0.8101225000000001
+same noise as training sites,5,"shift, 90/90 guarantee",0.929416725,0.097,0.034,0.8669475
+same noise as training sites,5,"shift, 90/90 + local spread check",0.94551785,0.045,0.008,0.9048475
+same noise as training sites,5,local scans only,1.0,0.0,0.0,1.0
+same noise as training sites,5,"local scans only, 90/90",1.0,0.0,0.0,1.0
+same noise as training sites,10,"shift, source width",0.882113925,0.777,0.1325,0.8255925
+same noise as training sites,10,"shift, average guarantee",0.9056784999999999,0.206,0.0365,0.85775
+same noise as training sites,10,"shift, 90/90 guarantee",0.916780175,0.1075,0.0215,0.876
+same noise as training sites,10,"shift, 90/90 + local spread check",0.9315438500000001,0.053,0.006,0.89914
+same noise as training sites,10,local scans only,0.9104504499999999,0.3385,0.186,0.740035
+same noise as training sites,10,"local scans only, 90/90",1.0,0.0,0.0,1.0
+same noise as training sites,22,"shift, source width",0.892190875,0.7225,0.0315,0.8598
+same noise as training sites,22,"shift, average guarantee",0.8962893249999999,0.4915,0.02,0.86495
+same noise as training sites,22,"shift, 90/90 guarantee",0.9100003,0.106,0.0045,0.88805
+same noise as training sites,22,"shift, 90/90 + local spread check",0.92229445,0.06,0.001,0.8980400000000001
+same noise as training sites,22,local scans only,0.9159200000000001,0.3255,0.1345,0.8082
+same noise as training sites,22,"local scans only, 90/90",0.9578648000000001,0.086,0.0245,0.8778075000000001
+same noise as training sites,40,"shift, source width",0.896535725,0.6365,0.0045,0.88135
+same noise as training sites,40,"shift, average guarantee",0.90172865,0.275,0.0015,0.886745
+same noise as training sites,40,"shift, 90/90 guarantee",0.908755325,0.1145,0.0015,0.895895
+same noise as training sites,40,"shift, 90/90 + local spread check",0.920545825,0.06,0.0,0.8991925
+same noise as training sites,40,local scans only,0.90269525,0.4245,0.138,0.8141175
+same noise as training sites,40,"local scans only, 90/90",0.9527565750000001,0.0775,0.0115,0.89227
+noise 30% wider at the new hospital,3,"shift, source width",0.736241075,1.0,1.0,0.5109975
+noise 30% wider at the new hospital,3,"shift, average guarantee",0.815195975,1.0,0.4925,0.627175
+noise 30% wider at the new hospital,3,"shift, 90/90 guarantee",0.8563168000000001,0.6695,0.269,0.69667
+noise 30% wider at the new hospital,3,"shift, 90/90 + local spread check",0.8563168000000001,0.6695,0.269,0.69667
+noise 30% wider at the new hospital,3,local scans only,1.0,0.0,0.0,1.0
+noise 30% wider at the new hospital,3,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise 30% wider at the new hospital,5,"shift, source width",0.75978355,1.0,1.0,0.5967775
+noise 30% wider at the new hospital,5,"shift, average guarantee",0.80345035,1.0,0.7925,0.6625975
+noise 30% wider at the new hospital,5,"shift, 90/90 guarantee",0.8506083000000001,1.0,0.336,0.7386
+noise 30% wider at the new hospital,5,"shift, 90/90 + local spread check",0.9044157749999999,0.5365,0.152,0.8090775
+noise 30% wider at the new hospital,5,local scans only,1.0,0.0,0.0,1.0
+noise 30% wider at the new hospital,5,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise 30% wider at the new hospital,10,"shift, source width",0.785908325,1.0,1.0,0.7131949999999999
+noise 30% wider at the new hospital,10,"shift, average guarantee",0.8061143,1.0,0.9995,0.7365325
+noise 30% wider at the new hospital,10,"shift, 90/90 guarantee",0.8350870750000001,1.0,0.581,0.7713
+noise 30% wider at the new hospital,10,"shift, 90/90 + local spread check",0.8925800749999999,0.565,0.2195,0.8192825
+noise 30% wider at the new hospital,10,local scans only,0.909609375,0.344,0.2015,0.7500275
+noise 30% wider at the new hospital,10,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise 30% wider at the new hospital,22,"shift, source width",0.799348975,1.0,1.0,0.76345
+noise 30% wider at the new hospital,22,"shift, average guarantee",0.802332225,1.0,1.0,0.7668475
+noise 30% wider at the new hospital,22,"shift, 90/90 guarantee",0.8246045,1.0,0.9625,0.789945
+noise 30% wider at the new hospital,22,"shift, 90/90 + local spread check",0.892024175,0.5415,0.25,0.8153475
+noise 30% wider at the new hospital,22,local scans only,0.9150787,0.323,0.1355,0.8025875
+noise 30% wider at the new hospital,22,"local scans only, 90/90",0.958000025,0.0925,0.029,0.8736475
+noise 30% wider at the new hospital,40,"shift, source width",0.80469555,1.0,1.0,0.7790975
+noise 30% wider at the new hospital,40,"shift, average guarantee",0.809157725,1.0,1.0,0.7837900000000001
+noise 30% wider at the new hospital,40,"shift, 90/90 guarantee",0.822646975,1.0,0.9995,0.7977424999999999
+noise 30% wider at the new hospital,40,"shift, 90/90 + local spread check",0.893054175,0.5255,0.21,0.8191975
+noise 30% wider at the new hospital,40,local scans only,0.90241515,0.4195,0.1375,0.814075
+noise 30% wider at the new hospital,40,"local scans only, 90/90",0.9517437,0.075,0.0105,0.888885
+noise skewed at the new hospital,3,"shift, source width",0.8412672,1.0,0.9995,0.83665
+noise skewed at the new hospital,3,"shift, average guarantee",0.897505225,0.8205,0.0,0.893
+noise skewed at the new hospital,3,"shift, 90/90 guarantee",0.93030045,0.0,0.0,0.9274
+noise skewed at the new hospital,3,"shift, 90/90 + local spread check",0.93030045,0.0,0.0,0.9274
+noise skewed at the new hospital,3,local scans only,1.0,0.0,0.0,1.0
+noise skewed at the new hospital,3,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise skewed at the new hospital,5,"shift, source width",0.84119435,1.0,1.0,0.8365
+noise skewed at the new hospital,5,"shift, average guarantee",0.8704193,1.0,0.0,0.86635
+noise skewed at the new hospital,5,"shift, 90/90 guarantee",0.9124696999999999,0.0,0.0,0.9091975
+noise skewed at the new hospital,5,"shift, 90/90 + local spread check",0.9366297750000001,0.0,0.0,0.90965
+noise skewed at the new hospital,5,local scans only,1.0,0.0,0.0,1.0
+noise skewed at the new hospital,5,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise skewed at the new hospital,10,"shift, source width",0.8411313499999999,1.0,1.0,0.83655
+noise skewed at the new hospital,10,"shift, average guarantee",0.8556156250000001,1.0,0.0175,0.8512
+noise skewed at the new hospital,10,"shift, 90/90 guarantee",0.8812019,1.0,0.0,0.8774
+noise skewed at the new hospital,10,"shift, 90/90 + local spread check",0.915121725,0.4905,0.0,0.87865
+noise skewed at the new hospital,10,local scans only,0.9044249,0.3695,0.202,0.7402599999999999
+noise skewed at the new hospital,10,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise skewed at the new hospital,22,"shift, source width",0.84127275,1.0,1.0,0.8366475
+noise skewed at the new hospital,22,"shift, average guarantee",0.8456556000000001,1.0,0.953,0.84155
+noise skewed at the new hospital,22,"shift, 90/90 guarantee",0.8582700999999999,1.0,0.0,0.85415
+noise skewed at the new hospital,22,"shift, 90/90 + local spread check",0.901436575,0.5305,0.0,0.85565
+noise skewed at the new hospital,22,local scans only,0.911427275,0.3475,0.125,0.80484
+noise skewed at the new hospital,22,"local scans only, 90/90",0.954511075,0.1015,0.029,0.871045
+noise skewed at the new hospital,40,"shift, source width",0.8412487,1.0,1.0,0.8365975
+noise skewed at the new hospital,40,"shift, average guarantee",0.8409340999999999,1.0,1.0,0.83645
+noise skewed at the new hospital,40,"shift, 90/90 guarantee",0.855585,1.0,0.026,0.851
+noise skewed at the new hospital,40,"shift, 90/90 + local spread check",0.901393425,0.5395,0.006,0.8538975
+noise skewed at the new hospital,40,local scans only,0.9009009250000001,0.428,0.1265,0.8182475
+noise skewed at the new hospital,40,"local scans only, 90/90",0.9499303,0.0715,0.013,0.8884599999999999
+noise width varies like real ABIDE sites,3,"shift, source width",0.870568375,0.4565,0.2955,0.626835
+noise width varies like real ABIDE sites,3,"shift, average guarantee",0.9134322750000001,0.2705,0.159,0.7205425
+noise width varies like real ABIDE sites,3,"shift, 90/90 guarantee",0.9408218999999999,0.1565,0.0965,0.787095
+noise width varies like real ABIDE sites,3,"shift, 90/90 + local spread check",0.9408218999999999,0.1565,0.0965,0.787095
+noise width varies like real ABIDE sites,3,local scans only,1.0,0.0,0.0,1.0
+noise width varies like real ABIDE sites,3,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise width varies like real ABIDE sites,5,"shift, source width",0.883434825,0.4335,0.276,0.67088
+noise width varies like real ABIDE sites,5,"shift, average guarantee",0.9093863999999999,0.3215,0.179,0.7212424999999999
+noise width varies like real ABIDE sites,5,"shift, 90/90 guarantee",0.9347259,0.179,0.101,0.778095
+noise width varies like real ABIDE sites,5,"shift, 90/90 + local spread check",0.95473405,0.087,0.0415,0.86046
+noise width varies like real ABIDE sites,5,local scans only,1.0,0.0,0.0,1.0
+noise width varies like real ABIDE sites,5,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise width varies like real ABIDE sites,10,"shift, source width",0.89787425,0.3805,0.219,0.6914475
+noise width varies like real ABIDE sites,10,"shift, average guarantee",0.9089192749999999,0.327,0.1745,0.71214
+noise width varies like real ABIDE sites,10,"shift, 90/90 guarantee",0.924990275,0.25,0.134,0.7469375
+noise width varies like real ABIDE sites,10,"shift, 90/90 + local spread check",0.9465449499999999,0.141,0.0475,0.85531
+noise width varies like real ABIDE sites,10,local scans only,0.913242275,0.3275,0.181,0.749185
+noise width varies like real ABIDE sites,10,"local scans only, 90/90",1.0,0.0,0.0,1.0
+noise width varies like real ABIDE sites,22,"shift, source width",0.90682275,0.336,0.1725,0.69515
+noise width varies like real ABIDE sites,22,"shift, average guarantee",0.9152047750000001,0.303,0.133,0.7112925
+noise width varies like real ABIDE sites,22,"shift, 90/90 guarantee",0.9203177,0.275,0.117,0.72085
+noise width varies like real ABIDE sites,22,"shift, 90/90 + local spread check",0.9426859999999999,0.1515,0.028,0.86648
+noise width varies like real ABIDE sites,22,local scans only,0.913220225,0.35,0.1255,0.806275
+noise width varies like real ABIDE sites,22,"local scans only, 90/90",0.9574078,0.0995,0.0265,0.8714375
+noise width varies like real ABIDE sites,40,"shift, source width",0.9076815500000001,0.327,0.186,0.6972725000000001
+noise width varies like real ABIDE sites,40,"shift, average guarantee",0.9053701749999999,0.334,0.194,0.6904375
+noise width varies like real ABIDE sites,40,"shift, 90/90 guarantee",0.9175342250000001,0.2905,0.1295,0.7165975
+noise width varies like real ABIDE sites,40,"shift, 90/90 + local spread check",0.9407005499999999,0.163,0.027,0.8631975
+noise width varies like real ABIDE sites,40,local scans only,0.902889275,0.43,0.123,0.822125
+noise width varies like real ABIDE sites,40,"local scans only, 90/90",0.9520716250000001,0.078,0.01,0.8881875
