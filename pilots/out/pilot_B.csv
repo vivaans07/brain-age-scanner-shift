@@ -1,0 +1,1151 @@
+site,rep,k,method,cov
+CALTECH,0,10,local recal,1.0
+CALTECH,0,10,local shift,0.7777777777777778
+CALTECH,0,10,shift + inflation,1.0
+CALTECH,0,5,shift + inflation,1.0
+CALTECH,0,10,shift + inflation,0.8888888888888888
+CALTECH,1,10,local recal,1.0
+CALTECH,1,10,local shift,0.8888888888888888
+CALTECH,1,10,shift + inflation,1.0
+CALTECH,1,5,shift + inflation,0.9285714285714286
+CALTECH,1,10,shift + inflation,0.8888888888888888
+CALTECH,2,10,local recal,0.6666666666666666
+CALTECH,2,10,local shift,0.7777777777777778
+CALTECH,2,10,shift + inflation,0.8888888888888888
+CALTECH,2,5,shift + inflation,1.0
+CALTECH,2,10,shift + inflation,1.0
+CALTECH,3,10,local recal,0.8888888888888888
+CALTECH,3,10,local shift,0.7777777777777778
+CALTECH,3,10,shift + inflation,0.8888888888888888
+CALTECH,3,5,shift + inflation,0.9285714285714286
+CALTECH,3,10,shift + inflation,0.8888888888888888
+CALTECH,4,10,local recal,1.0
+CALTECH,4,10,local shift,0.5555555555555556
+CALTECH,4,10,shift + inflation,1.0
+CALTECH,4,5,shift + inflation,0.7142857142857143
+CALTECH,4,10,shift + inflation,0.8888888888888888
+CALTECH,5,10,local recal,0.7777777777777778
+CALTECH,5,10,local shift,0.6666666666666666
+CALTECH,5,10,shift + inflation,0.7777777777777778
+CALTECH,5,5,shift + inflation,0.9285714285714286
+CALTECH,5,10,shift + inflation,1.0
+CALTECH,6,10,local recal,0.8888888888888888
+CALTECH,6,10,local shift,0.7777777777777778
+CALTECH,6,10,shift + inflation,0.8888888888888888
+CALTECH,6,5,shift + inflation,0.9285714285714286
+CALTECH,6,10,shift + inflation,0.8888888888888888
+CALTECH,7,10,local recal,0.8888888888888888
+CALTECH,7,10,local shift,0.8888888888888888
+CALTECH,7,10,shift + inflation,0.8888888888888888
+CALTECH,7,5,shift + inflation,0.9285714285714286
+CALTECH,7,10,shift + inflation,1.0
+CALTECH,8,10,local recal,1.0
+CALTECH,8,10,local shift,1.0
+CALTECH,8,10,shift + inflation,1.0
+CALTECH,8,5,shift + inflation,0.9285714285714286
+CALTECH,8,10,shift + inflation,1.0
+CALTECH,9,10,local recal,0.6666666666666666
+CALTECH,9,10,local shift,0.5555555555555556
+CALTECH,9,10,shift + inflation,0.6666666666666666
+CALTECH,9,5,shift + inflation,0.7857142857142857
+CALTECH,9,10,shift + inflation,1.0
+KKI,0,10,local recal,0.7857142857142857
+KKI,0,10,local shift,0.9285714285714286
+KKI,0,10,shift + inflation,1.0
+KKI,0,5,shift + inflation,1.0
+KKI,0,10,shift + inflation,1.0
+KKI,1,10,local recal,0.9285714285714286
+KKI,1,10,local shift,0.8571428571428571
+KKI,1,10,shift + inflation,1.0
+KKI,1,5,shift + inflation,0.9473684210526315
+KKI,1,10,shift + inflation,0.9285714285714286
+KKI,2,10,local recal,0.7857142857142857
+KKI,2,10,local shift,0.9285714285714286
+KKI,2,10,shift + inflation,0.9285714285714286
+KKI,2,5,shift + inflation,1.0
+KKI,2,10,shift + inflation,1.0
+KKI,3,10,local recal,0.8571428571428571
+KKI,3,10,local shift,0.9285714285714286
+KKI,3,10,shift + inflation,0.9285714285714286
+KKI,3,5,shift + inflation,1.0
+KKI,3,10,shift + inflation,1.0
+KKI,4,10,local recal,0.8571428571428571
+KKI,4,10,local shift,0.9285714285714286
+KKI,4,10,shift + inflation,1.0
+KKI,4,5,shift + inflation,0.8947368421052632
+KKI,4,10,shift + inflation,1.0
+KKI,5,10,local recal,0.7857142857142857
+KKI,5,10,local shift,0.9285714285714286
+KKI,5,10,shift + inflation,0.9285714285714286
+KKI,5,5,shift + inflation,1.0
+KKI,5,10,shift + inflation,0.9285714285714286
+KKI,6,10,local recal,1.0
+KKI,6,10,local shift,0.9285714285714286
+KKI,6,10,shift + inflation,1.0
+KKI,6,5,shift + inflation,1.0
+KKI,6,10,shift + inflation,0.9285714285714286
+KKI,7,10,local recal,0.9285714285714286
+KKI,7,10,local shift,0.9285714285714286
+KKI,7,10,shift + inflation,0.9285714285714286
+KKI,7,5,shift + inflation,0.9473684210526315
+KKI,7,10,shift + inflation,1.0
+KKI,8,10,local recal,0.8571428571428571
+KKI,8,10,local shift,1.0
+KKI,8,10,shift + inflation,1.0
+KKI,8,5,shift + inflation,0.9473684210526315
+KKI,8,10,shift + inflation,1.0
+KKI,9,10,local recal,1.0
+KKI,9,10,local shift,1.0
+KKI,9,10,shift + inflation,1.0
+KKI,9,5,shift + inflation,1.0
+KKI,9,10,shift + inflation,1.0
+LEUVEN_1,0,10,local recal,0.8
+LEUVEN_1,0,10,local shift,1.0
+LEUVEN_1,0,10,shift + inflation,1.0
+LEUVEN_1,0,5,shift + inflation,1.0
+LEUVEN_1,0,10,shift + inflation,1.0
+LEUVEN_1,1,10,local recal,0.4
+LEUVEN_1,1,10,local shift,1.0
+LEUVEN_1,1,10,shift + inflation,1.0
+LEUVEN_1,1,5,shift + inflation,1.0
+LEUVEN_1,1,10,shift + inflation,1.0
+LEUVEN_1,2,10,local recal,1.0
+LEUVEN_1,2,10,local shift,1.0
+LEUVEN_1,2,10,shift + inflation,1.0
+LEUVEN_1,2,5,shift + inflation,1.0
+LEUVEN_1,2,10,shift + inflation,1.0
+LEUVEN_1,3,10,local recal,0.8
+LEUVEN_1,3,10,local shift,1.0
+LEUVEN_1,3,10,shift + inflation,1.0
+LEUVEN_1,3,5,shift + inflation,1.0
+LEUVEN_1,3,10,shift + inflation,1.0
+LEUVEN_1,4,10,local recal,1.0
+LEUVEN_1,4,10,local shift,1.0
+LEUVEN_1,4,10,shift + inflation,1.0
+LEUVEN_1,4,5,shift + inflation,1.0
+LEUVEN_1,4,10,shift + inflation,1.0
+LEUVEN_1,5,10,local recal,1.0
+LEUVEN_1,5,10,local shift,1.0
+LEUVEN_1,5,10,shift + inflation,1.0
+LEUVEN_1,5,5,shift + inflation,1.0
+LEUVEN_1,5,10,shift + inflation,1.0
+LEUVEN_1,6,10,local recal,0.6
+LEUVEN_1,6,10,local shift,1.0
+LEUVEN_1,6,10,shift + inflation,1.0
+LEUVEN_1,6,5,shift + inflation,1.0
+LEUVEN_1,6,10,shift + inflation,1.0
+LEUVEN_1,7,10,local recal,1.0
+LEUVEN_1,7,10,local shift,1.0
+LEUVEN_1,7,10,shift + inflation,1.0
+LEUVEN_1,7,5,shift + inflation,1.0
+LEUVEN_1,7,10,shift + inflation,1.0
+LEUVEN_1,8,10,local recal,1.0
+LEUVEN_1,8,10,local shift,1.0
+LEUVEN_1,8,10,shift + inflation,1.0
+LEUVEN_1,8,5,shift + inflation,1.0
+LEUVEN_1,8,10,shift + inflation,1.0
+LEUVEN_1,9,10,local recal,1.0
+LEUVEN_1,9,10,local shift,1.0
+LEUVEN_1,9,10,shift + inflation,1.0
+LEUVEN_1,9,5,shift + inflation,1.0
+LEUVEN_1,9,10,shift + inflation,1.0
+LEUVEN_2,0,10,local recal,0.8
+LEUVEN_2,0,10,local shift,0.9
+LEUVEN_2,0,10,shift + inflation,1.0
+LEUVEN_2,0,5,shift + inflation,1.0
+LEUVEN_2,0,10,shift + inflation,1.0
+LEUVEN_2,1,10,local recal,0.9
+LEUVEN_2,1,10,local shift,0.9
+LEUVEN_2,1,10,shift + inflation,1.0
+LEUVEN_2,1,5,shift + inflation,1.0
+LEUVEN_2,1,10,shift + inflation,1.0
+LEUVEN_2,2,10,local recal,0.8
+LEUVEN_2,2,10,local shift,0.9
+LEUVEN_2,2,10,shift + inflation,0.9
+LEUVEN_2,2,5,shift + inflation,0.9333333333333333
+LEUVEN_2,2,10,shift + inflation,1.0
+LEUVEN_2,3,10,local recal,0.7
+LEUVEN_2,3,10,local shift,0.9
+LEUVEN_2,3,10,shift + inflation,1.0
+LEUVEN_2,3,5,shift + inflation,1.0
+LEUVEN_2,3,10,shift + inflation,1.0
+LEUVEN_2,4,10,local recal,0.9
+LEUVEN_2,4,10,local shift,0.9
+LEUVEN_2,4,10,shift + inflation,0.9
+LEUVEN_2,4,5,shift + inflation,1.0
+LEUVEN_2,4,10,shift + inflation,1.0
+LEUVEN_2,5,10,local recal,1.0
+LEUVEN_2,5,10,local shift,1.0
+LEUVEN_2,5,10,shift + inflation,1.0
+LEUVEN_2,5,5,shift + inflation,1.0
+LEUVEN_2,5,10,shift + inflation,1.0
+LEUVEN_2,6,10,local recal,1.0
+LEUVEN_2,6,10,local shift,0.9
+LEUVEN_2,6,10,shift + inflation,1.0
+LEUVEN_2,6,5,shift + inflation,1.0
+LEUVEN_2,6,10,shift + inflation,1.0
+LEUVEN_2,7,10,local recal,1.0
+LEUVEN_2,7,10,local shift,1.0
+LEUVEN_2,7,10,shift + inflation,1.0
+LEUVEN_2,7,5,shift + inflation,0.9333333333333333
+LEUVEN_2,7,10,shift + inflation,1.0
+LEUVEN_2,8,10,local recal,0.9
+LEUVEN_2,8,10,local shift,0.9
+LEUVEN_2,8,10,shift + inflation,0.9
+LEUVEN_2,8,5,shift + inflation,1.0
+LEUVEN_2,8,10,shift + inflation,1.0
+LEUVEN_2,9,10,local recal,1.0
+LEUVEN_2,9,10,local shift,1.0
+LEUVEN_2,9,10,shift + inflation,1.0
+LEUVEN_2,9,5,shift + inflation,1.0
+LEUVEN_2,9,10,shift + inflation,0.9
+MAX_MUN,0,10,local recal,1.0
+MAX_MUN,0,10,local shift,0.8181818181818182
+MAX_MUN,0,10,shift + inflation,1.0
+MAX_MUN,0,20,local recal,1.0
+MAX_MUN,0,20,local shift,0.8333333333333334
+MAX_MUN,0,20,shift + inflation,0.8333333333333334
+MAX_MUN,0,5,shift + inflation,0.7407407407407407
+MAX_MUN,0,10,shift + inflation,0.7272727272727273
+MAX_MUN,1,10,local recal,1.0
+MAX_MUN,1,10,local shift,0.7272727272727273
+MAX_MUN,1,10,shift + inflation,0.8636363636363636
+MAX_MUN,1,20,local recal,1.0
+MAX_MUN,1,20,local shift,0.9166666666666666
+MAX_MUN,1,20,shift + inflation,0.9166666666666666
+MAX_MUN,1,5,shift + inflation,0.8518518518518519
+MAX_MUN,1,10,shift + inflation,0.7727272727272727
+MAX_MUN,2,10,local recal,0.8181818181818182
+MAX_MUN,2,10,local shift,0.7272727272727273
+MAX_MUN,2,10,shift + inflation,0.8181818181818182
+MAX_MUN,2,20,local recal,0.9166666666666666
+MAX_MUN,2,20,local shift,0.6666666666666666
+MAX_MUN,2,20,shift + inflation,0.75
+MAX_MUN,2,5,shift + inflation,0.8888888888888888
+MAX_MUN,2,10,shift + inflation,0.8636363636363636
+MAX_MUN,3,10,local recal,0.6818181818181818
+MAX_MUN,3,10,local shift,0.5909090909090909
+MAX_MUN,3,10,shift + inflation,0.6363636363636364
+MAX_MUN,3,20,local recal,0.8333333333333334
+MAX_MUN,3,20,local shift,0.5
+MAX_MUN,3,20,shift + inflation,0.6666666666666666
+MAX_MUN,3,5,shift + inflation,0.7777777777777778
+MAX_MUN,3,10,shift + inflation,1.0
+MAX_MUN,4,10,local recal,1.0
+MAX_MUN,4,10,local shift,0.7727272727272727
+MAX_MUN,4,10,shift + inflation,0.9545454545454546
+MAX_MUN,4,20,local recal,1.0
+MAX_MUN,4,20,local shift,0.9166666666666666
+MAX_MUN,4,20,shift + inflation,0.9166666666666666
+MAX_MUN,4,5,shift + inflation,0.7407407407407407
+MAX_MUN,4,10,shift + inflation,0.7727272727272727
+MAX_MUN,5,10,local recal,1.0
+MAX_MUN,5,10,local shift,0.7727272727272727
+MAX_MUN,5,10,shift + inflation,0.9545454545454546
+MAX_MUN,5,20,local recal,1.0
+MAX_MUN,5,20,local shift,0.6666666666666666
+MAX_MUN,5,20,shift + inflation,0.75
+MAX_MUN,5,5,shift + inflation,0.9629629629629629
+MAX_MUN,5,10,shift + inflation,0.9090909090909091
+MAX_MUN,6,10,local recal,0.8636363636363636
+MAX_MUN,6,10,local shift,0.7272727272727273
+MAX_MUN,6,10,shift + inflation,0.7727272727272727
+MAX_MUN,6,20,local recal,1.0
+MAX_MUN,6,20,local shift,0.8333333333333334
+MAX_MUN,6,20,shift + inflation,0.8333333333333334
+MAX_MUN,6,5,shift + inflation,0.8888888888888888
+MAX_MUN,6,10,shift + inflation,0.9545454545454546
+MAX_MUN,7,10,local recal,0.5454545454545454
+MAX_MUN,7,10,local shift,0.6363636363636364
+MAX_MUN,7,10,shift + inflation,0.6818181818181818
+MAX_MUN,7,20,local recal,1.0
+MAX_MUN,7,20,local shift,0.75
+MAX_MUN,7,20,shift + inflation,0.9166666666666666
+MAX_MUN,7,5,shift + inflation,0.8888888888888888
+MAX_MUN,7,10,shift + inflation,0.9090909090909091
+MAX_MUN,8,10,local recal,0.9090909090909091
+MAX_MUN,8,10,local shift,0.7272727272727273
+MAX_MUN,8,10,shift + inflation,0.8636363636363636
+MAX_MUN,8,20,local recal,1.0
+MAX_MUN,8,20,local shift,0.8333333333333334
+MAX_MUN,8,20,shift + inflation,0.8333333333333334
+MAX_MUN,8,5,shift + inflation,0.7407407407407407
+MAX_MUN,8,10,shift + inflation,0.8181818181818182
+MAX_MUN,9,10,local recal,1.0
+MAX_MUN,9,10,local shift,0.7727272727272727
+MAX_MUN,9,10,shift + inflation,0.9090909090909091
+MAX_MUN,9,20,local recal,0.8333333333333334
+MAX_MUN,9,20,local shift,0.5833333333333334
+MAX_MUN,9,20,shift + inflation,0.5833333333333334
+MAX_MUN,9,5,shift + inflation,0.7777777777777778
+MAX_MUN,9,10,shift + inflation,0.7272727272727273
+NYU,0,10,local recal,0.9361702127659575
+NYU,0,10,local shift,0.9574468085106383
+NYU,0,10,shift + inflation,0.9680851063829787
+NYU,0,20,local recal,0.7976190476190477
+NYU,0,20,local shift,0.9523809523809523
+NYU,0,20,shift + inflation,0.9642857142857143
+NYU,0,30,local recal,0.918918918918919
+NYU,0,30,local shift,0.972972972972973
+NYU,0,30,shift + inflation,0.972972972972973
+NYU,0,5,shift + inflation,0.9595959595959596
+NYU,0,10,shift + inflation,0.9787234042553191
+NYU,1,10,local recal,0.9468085106382979
+NYU,1,10,local shift,0.9680851063829787
+NYU,1,10,shift + inflation,0.9787234042553191
+NYU,1,20,local recal,0.9285714285714286
+NYU,1,20,local shift,0.9761904761904762
+NYU,1,20,shift + inflation,0.9880952380952381
+NYU,1,30,local recal,0.9594594594594594
+NYU,1,30,local shift,0.972972972972973
+NYU,1,30,shift + inflation,0.9864864864864865
+NYU,1,5,shift + inflation,0.9797979797979798
+NYU,1,10,shift + inflation,0.9787234042553191
+NYU,2,10,local recal,0.9574468085106383
+NYU,2,10,local shift,0.9574468085106383
+NYU,2,10,shift + inflation,0.9574468085106383
+NYU,2,20,local recal,0.7023809523809523
+NYU,2,20,local shift,0.9523809523809523
+NYU,2,20,shift + inflation,0.9523809523809523
+NYU,2,30,local recal,0.8783783783783784
+NYU,2,30,local shift,0.9594594594594594
+NYU,2,30,shift + inflation,0.9594594594594594
+NYU,2,5,shift + inflation,0.98989898989899
+NYU,2,10,shift + inflation,0.9574468085106383
+NYU,3,10,local recal,0.8617021276595744
+NYU,3,10,local shift,0.9574468085106383
+NYU,3,10,shift + inflation,0.9680851063829787
+NYU,3,20,local recal,0.8690476190476191
+NYU,3,20,local shift,0.9642857142857143
+NYU,3,20,shift + inflation,0.9642857142857143
+NYU,3,30,local recal,0.9459459459459459
+NYU,3,30,local shift,0.9594594594594594
+NYU,3,30,shift + inflation,0.972972972972973
+NYU,3,5,shift + inflation,0.98989898989899
+NYU,3,10,shift + inflation,0.9680851063829787
+NYU,4,10,local recal,0.9680851063829787
+NYU,4,10,local shift,0.9468085106382979
+NYU,4,10,shift + inflation,0.9787234042553191
+NYU,4,20,local recal,0.9523809523809523
+NYU,4,20,local shift,0.9642857142857143
+NYU,4,20,shift + inflation,0.9761904761904762
+NYU,4,30,local recal,0.9864864864864865
+NYU,4,30,local shift,0.9864864864864865
+NYU,4,30,shift + inflation,0.9864864864864865
+NYU,4,5,shift + inflation,0.9696969696969697
+NYU,4,10,shift + inflation,0.9787234042553191
+NYU,5,10,local recal,0.9574468085106383
+NYU,5,10,local shift,0.9468085106382979
+NYU,5,10,shift + inflation,0.9893617021276596
+NYU,5,20,local recal,0.8928571428571429
+NYU,5,20,local shift,0.9523809523809523
+NYU,5,20,shift + inflation,0.9523809523809523
+NYU,5,30,local recal,0.972972972972973
+NYU,5,30,local shift,0.972972972972973
+NYU,5,30,shift + inflation,0.9864864864864865
+NYU,5,5,shift + inflation,0.98989898989899
+NYU,5,10,shift + inflation,0.9680851063829787
+NYU,6,10,local recal,0.9148936170212766
+NYU,6,10,local shift,0.9468085106382979
+NYU,6,10,shift + inflation,0.9574468085106383
+NYU,6,20,local recal,0.9404761904761905
+NYU,6,20,local shift,0.9404761904761905
+NYU,6,20,shift + inflation,0.9642857142857143
+NYU,6,30,local recal,0.8918918918918919
+NYU,6,30,local shift,0.9459459459459459
+NYU,6,30,shift + inflation,0.9594594594594594
+NYU,6,5,shift + inflation,0.9696969696969697
+NYU,6,10,shift + inflation,0.9787234042553191
+NYU,7,10,local recal,0.7978723404255319
+NYU,7,10,local shift,0.9574468085106383
+NYU,7,10,shift + inflation,0.9574468085106383
+NYU,7,20,local recal,1.0
+NYU,7,20,local shift,0.9880952380952381
+NYU,7,20,shift + inflation,0.9880952380952381
+NYU,7,30,local recal,0.9459459459459459
+NYU,7,30,local shift,0.972972972972973
+NYU,7,30,shift + inflation,0.972972972972973
+NYU,7,5,shift + inflation,0.9595959595959596
+NYU,7,10,shift + inflation,0.9574468085106383
+NYU,8,10,local recal,0.9680851063829787
+NYU,8,10,local shift,0.9574468085106383
+NYU,8,10,shift + inflation,0.9787234042553191
+NYU,8,20,local recal,0.9523809523809523
+NYU,8,20,local shift,0.9404761904761905
+NYU,8,20,shift + inflation,0.9523809523809523
+NYU,8,30,local recal,0.9054054054054054
+NYU,8,30,local shift,0.9459459459459459
+NYU,8,30,shift + inflation,0.9459459459459459
+NYU,8,5,shift + inflation,0.9797979797979798
+NYU,8,10,shift + inflation,0.9893617021276596
+NYU,9,10,local recal,0.9680851063829787
+NYU,9,10,local shift,0.9361702127659575
+NYU,9,10,shift + inflation,0.9680851063829787
+NYU,9,20,local recal,0.8214285714285714
+NYU,9,20,local shift,0.9285714285714286
+NYU,9,20,shift + inflation,0.9642857142857143
+NYU,9,30,local recal,0.7162162162162162
+NYU,9,30,local shift,0.9594594594594594
+NYU,9,30,shift + inflation,0.972972972972973
+NYU,9,5,shift + inflation,0.9696969696969697
+NYU,9,10,shift + inflation,0.9787234042553191
+OHSU,0,10,local recal,0.8
+OHSU,0,10,local shift,1.0
+OHSU,0,10,shift + inflation,1.0
+OHSU,0,5,shift + inflation,1.0
+OHSU,0,10,shift + inflation,1.0
+OHSU,1,10,local recal,0.8
+OHSU,1,10,local shift,1.0
+OHSU,1,10,shift + inflation,1.0
+OHSU,1,5,shift + inflation,1.0
+OHSU,1,10,shift + inflation,1.0
+OHSU,2,10,local recal,1.0
+OHSU,2,10,local shift,1.0
+OHSU,2,10,shift + inflation,1.0
+OHSU,2,5,shift + inflation,1.0
+OHSU,2,10,shift + inflation,1.0
+OHSU,3,10,local recal,1.0
+OHSU,3,10,local shift,1.0
+OHSU,3,10,shift + inflation,1.0
+OHSU,3,5,shift + inflation,1.0
+OHSU,3,10,shift + inflation,1.0
+OHSU,4,10,local recal,1.0
+OHSU,4,10,local shift,1.0
+OHSU,4,10,shift + inflation,1.0
+OHSU,4,5,shift + inflation,0.9
+OHSU,4,10,shift + inflation,1.0
+OHSU,5,10,local recal,0.8
+OHSU,5,10,local shift,1.0
+OHSU,5,10,shift + inflation,1.0
+OHSU,5,5,shift + inflation,1.0
+OHSU,5,10,shift + inflation,1.0
+OHSU,6,10,local recal,1.0
+OHSU,6,10,local shift,1.0
+OHSU,6,10,shift + inflation,1.0
+OHSU,6,5,shift + inflation,1.0
+OHSU,6,10,shift + inflation,1.0
+OHSU,7,10,local recal,0.8
+OHSU,7,10,local shift,1.0
+OHSU,7,10,shift + inflation,1.0
+OHSU,7,5,shift + inflation,1.0
+OHSU,7,10,shift + inflation,1.0
+OHSU,8,10,local recal,1.0
+OHSU,8,10,local shift,1.0
+OHSU,8,10,shift + inflation,1.0
+OHSU,8,5,shift + inflation,1.0
+OHSU,8,10,shift + inflation,1.0
+OHSU,9,10,local recal,0.6
+OHSU,9,10,local shift,1.0
+OHSU,9,10,shift + inflation,1.0
+OHSU,9,5,shift + inflation,1.0
+OHSU,9,10,shift + inflation,1.0
+OLIN,0,10,local recal,0.6
+OLIN,0,10,local shift,1.0
+OLIN,0,10,shift + inflation,1.0
+OLIN,0,5,shift + inflation,1.0
+OLIN,0,10,shift + inflation,1.0
+OLIN,1,10,local recal,1.0
+OLIN,1,10,local shift,1.0
+OLIN,1,10,shift + inflation,1.0
+OLIN,1,5,shift + inflation,1.0
+OLIN,1,10,shift + inflation,1.0
+OLIN,2,10,local recal,1.0
+OLIN,2,10,local shift,1.0
+OLIN,2,10,shift + inflation,1.0
+OLIN,2,5,shift + inflation,1.0
+OLIN,2,10,shift + inflation,1.0
+OLIN,3,10,local recal,1.0
+OLIN,3,10,local shift,1.0
+OLIN,3,10,shift + inflation,1.0
+OLIN,3,5,shift + inflation,1.0
+OLIN,3,10,shift + inflation,1.0
+OLIN,4,10,local recal,0.8
+OLIN,4,10,local shift,1.0
+OLIN,4,10,shift + inflation,1.0
+OLIN,4,5,shift + inflation,1.0
+OLIN,4,10,shift + inflation,1.0
+OLIN,5,10,local recal,0.8
+OLIN,5,10,local shift,1.0
+OLIN,5,10,shift + inflation,1.0
+OLIN,5,5,shift + inflation,1.0
+OLIN,5,10,shift + inflation,1.0
+OLIN,6,10,local recal,1.0
+OLIN,6,10,local shift,1.0
+OLIN,6,10,shift + inflation,1.0
+OLIN,6,5,shift + inflation,1.0
+OLIN,6,10,shift + inflation,1.0
+OLIN,7,10,local recal,1.0
+OLIN,7,10,local shift,1.0
+OLIN,7,10,shift + inflation,1.0
+OLIN,7,5,shift + inflation,1.0
+OLIN,7,10,shift + inflation,1.0
+OLIN,8,10,local recal,0.4
+OLIN,8,10,local shift,0.8
+OLIN,8,10,shift + inflation,1.0
+OLIN,8,5,shift + inflation,1.0
+OLIN,8,10,shift + inflation,1.0
+OLIN,9,10,local recal,0.8
+OLIN,9,10,local shift,1.0
+OLIN,9,10,shift + inflation,1.0
+OLIN,9,5,shift + inflation,1.0
+OLIN,9,10,shift + inflation,1.0
+PITT,0,10,local recal,1.0
+PITT,0,10,local shift,0.9411764705882353
+PITT,0,10,shift + inflation,1.0
+PITT,0,20,local recal,0.8571428571428571
+PITT,0,20,local shift,0.8571428571428571
+PITT,0,20,shift + inflation,1.0
+PITT,0,5,shift + inflation,1.0
+PITT,0,10,shift + inflation,1.0
+PITT,1,10,local recal,0.9411764705882353
+PITT,1,10,local shift,1.0
+PITT,1,10,shift + inflation,1.0
+PITT,1,20,local recal,0.5714285714285714
+PITT,1,20,local shift,0.8571428571428571
+PITT,1,20,shift + inflation,1.0
+PITT,1,5,shift + inflation,1.0
+PITT,1,10,shift + inflation,1.0
+PITT,2,10,local recal,0.9411764705882353
+PITT,2,10,local shift,0.9411764705882353
+PITT,2,10,shift + inflation,1.0
+PITT,2,20,local recal,1.0
+PITT,2,20,local shift,1.0
+PITT,2,20,shift + inflation,1.0
+PITT,2,5,shift + inflation,1.0
+PITT,2,10,shift + inflation,0.9411764705882353
+PITT,3,10,local recal,0.9411764705882353
+PITT,3,10,local shift,1.0
+PITT,3,10,shift + inflation,1.0
+PITT,3,20,local recal,0.5714285714285714
+PITT,3,20,local shift,0.7142857142857143
+PITT,3,20,shift + inflation,0.7142857142857143
+PITT,3,5,shift + inflation,1.0
+PITT,3,10,shift + inflation,1.0
+PITT,4,10,local recal,0.8235294117647058
+PITT,4,10,local shift,0.8823529411764706
+PITT,4,10,shift + inflation,0.9411764705882353
+PITT,4,20,local recal,1.0
+PITT,4,20,local shift,1.0
+PITT,4,20,shift + inflation,1.0
+PITT,4,5,shift + inflation,0.9545454545454546
+PITT,4,10,shift + inflation,1.0
+PITT,5,10,local recal,1.0
+PITT,5,10,local shift,0.9411764705882353
+PITT,5,10,shift + inflation,1.0
+PITT,5,20,local recal,0.8571428571428571
+PITT,5,20,local shift,0.8571428571428571
+PITT,5,20,shift + inflation,1.0
+PITT,5,5,shift + inflation,0.9545454545454546
+PITT,5,10,shift + inflation,0.9411764705882353
+PITT,6,10,local recal,1.0
+PITT,6,10,local shift,0.9411764705882353
+PITT,6,10,shift + inflation,1.0
+PITT,6,20,local recal,0.8571428571428571
+PITT,6,20,local shift,1.0
+PITT,6,20,shift + inflation,1.0
+PITT,6,5,shift + inflation,1.0
+PITT,6,10,shift + inflation,0.8823529411764706
+PITT,7,10,local recal,0.9411764705882353
+PITT,7,10,local shift,0.8823529411764706
+PITT,7,10,shift + inflation,1.0
+PITT,7,20,local recal,1.0
+PITT,7,20,local shift,1.0
+PITT,7,20,shift + inflation,1.0
+PITT,7,5,shift + inflation,0.9545454545454546
+PITT,7,10,shift + inflation,1.0
+PITT,8,10,local recal,0.8235294117647058
+PITT,8,10,local shift,0.7647058823529411
+PITT,8,10,shift + inflation,0.8823529411764706
+PITT,8,20,local recal,1.0
+PITT,8,20,local shift,0.8571428571428571
+PITT,8,20,shift + inflation,1.0
+PITT,8,5,shift + inflation,0.9545454545454546
+PITT,8,10,shift + inflation,0.9411764705882353
+PITT,9,10,local recal,0.8235294117647058
+PITT,9,10,local shift,0.9411764705882353
+PITT,9,10,shift + inflation,1.0
+PITT,9,20,local recal,1.0
+PITT,9,20,local shift,1.0
+PITT,9,20,shift + inflation,1.0
+PITT,9,5,shift + inflation,1.0
+PITT,9,10,shift + inflation,1.0
+SBL,0,10,local recal,1.0
+SBL,0,10,local shift,1.0
+SBL,0,10,shift + inflation,1.0
+SBL,0,5,shift + inflation,1.0
+SBL,0,10,shift + inflation,1.0
+SBL,1,10,local recal,1.0
+SBL,1,10,local shift,1.0
+SBL,1,10,shift + inflation,1.0
+SBL,1,5,shift + inflation,1.0
+SBL,1,10,shift + inflation,1.0
+SBL,2,10,local recal,0.6
+SBL,2,10,local shift,1.0
+SBL,2,10,shift + inflation,1.0
+SBL,2,5,shift + inflation,1.0
+SBL,2,10,shift + inflation,1.0
+SBL,3,10,local recal,0.8
+SBL,3,10,local shift,1.0
+SBL,3,10,shift + inflation,1.0
+SBL,3,5,shift + inflation,1.0
+SBL,3,10,shift + inflation,1.0
+SBL,4,10,local recal,1.0
+SBL,4,10,local shift,1.0
+SBL,4,10,shift + inflation,1.0
+SBL,4,5,shift + inflation,1.0
+SBL,4,10,shift + inflation,1.0
+SBL,5,10,local recal,1.0
+SBL,5,10,local shift,1.0
+SBL,5,10,shift + inflation,1.0
+SBL,5,5,shift + inflation,0.9
+SBL,5,10,shift + inflation,1.0
+SBL,6,10,local recal,0.8
+SBL,6,10,local shift,1.0
+SBL,6,10,shift + inflation,1.0
+SBL,6,5,shift + inflation,1.0
+SBL,6,10,shift + inflation,1.0
+SBL,7,10,local recal,0.8
+SBL,7,10,local shift,1.0
+SBL,7,10,shift + inflation,1.0
+SBL,7,5,shift + inflation,1.0
+SBL,7,10,shift + inflation,1.0
+SBL,8,10,local recal,1.0
+SBL,8,10,local shift,1.0
+SBL,8,10,shift + inflation,1.0
+SBL,8,5,shift + inflation,1.0
+SBL,8,10,shift + inflation,1.0
+SBL,9,10,local recal,1.0
+SBL,9,10,local shift,1.0
+SBL,9,10,shift + inflation,1.0
+SBL,9,5,shift + inflation,1.0
+SBL,9,10,shift + inflation,1.0
+SDSU,0,10,local recal,1.0
+SDSU,0,10,local shift,1.0
+SDSU,0,10,shift + inflation,1.0
+SDSU,0,5,shift + inflation,1.0
+SDSU,0,10,shift + inflation,1.0
+SDSU,1,10,local recal,1.0
+SDSU,1,10,local shift,1.0
+SDSU,1,10,shift + inflation,1.0
+SDSU,1,5,shift + inflation,1.0
+SDSU,1,10,shift + inflation,1.0
+SDSU,2,10,local recal,0.8888888888888888
+SDSU,2,10,local shift,1.0
+SDSU,2,10,shift + inflation,1.0
+SDSU,2,5,shift + inflation,1.0
+SDSU,2,10,shift + inflation,1.0
+SDSU,3,10,local recal,0.5555555555555556
+SDSU,3,10,local shift,1.0
+SDSU,3,10,shift + inflation,1.0
+SDSU,3,5,shift + inflation,1.0
+SDSU,3,10,shift + inflation,1.0
+SDSU,4,10,local recal,1.0
+SDSU,4,10,local shift,1.0
+SDSU,4,10,shift + inflation,1.0
+SDSU,4,5,shift + inflation,1.0
+SDSU,4,10,shift + inflation,1.0
+SDSU,5,10,local recal,0.8888888888888888
+SDSU,5,10,local shift,1.0
+SDSU,5,10,shift + inflation,1.0
+SDSU,5,5,shift + inflation,1.0
+SDSU,5,10,shift + inflation,1.0
+SDSU,6,10,local recal,1.0
+SDSU,6,10,local shift,1.0
+SDSU,6,10,shift + inflation,1.0
+SDSU,6,5,shift + inflation,1.0
+SDSU,6,10,shift + inflation,1.0
+SDSU,7,10,local recal,1.0
+SDSU,7,10,local shift,1.0
+SDSU,7,10,shift + inflation,1.0
+SDSU,7,5,shift + inflation,1.0
+SDSU,7,10,shift + inflation,1.0
+SDSU,8,10,local recal,0.7777777777777778
+SDSU,8,10,local shift,1.0
+SDSU,8,10,shift + inflation,1.0
+SDSU,8,5,shift + inflation,1.0
+SDSU,8,10,shift + inflation,1.0
+SDSU,9,10,local recal,0.7777777777777778
+SDSU,9,10,local shift,1.0
+SDSU,9,10,shift + inflation,1.0
+SDSU,9,5,shift + inflation,1.0
+SDSU,9,10,shift + inflation,1.0
+TRINITY,0,10,local recal,0.8
+TRINITY,0,10,local shift,0.9333333333333333
+TRINITY,0,10,shift + inflation,1.0
+TRINITY,0,20,local recal,1.0
+TRINITY,0,20,local shift,1.0
+TRINITY,0,20,shift + inflation,1.0
+TRINITY,0,5,shift + inflation,1.0
+TRINITY,0,10,shift + inflation,1.0
+TRINITY,1,10,local recal,1.0
+TRINITY,1,10,local shift,1.0
+TRINITY,1,10,shift + inflation,1.0
+TRINITY,1,20,local recal,1.0
+TRINITY,1,20,local shift,1.0
+TRINITY,1,20,shift + inflation,1.0
+TRINITY,1,5,shift + inflation,1.0
+TRINITY,1,10,shift + inflation,0.9333333333333333
+TRINITY,2,10,local recal,0.8
+TRINITY,2,10,local shift,0.9333333333333333
+TRINITY,2,10,shift + inflation,1.0
+TRINITY,2,20,local recal,1.0
+TRINITY,2,20,local shift,1.0
+TRINITY,2,20,shift + inflation,1.0
+TRINITY,2,5,shift + inflation,1.0
+TRINITY,2,10,shift + inflation,1.0
+TRINITY,3,10,local recal,0.8666666666666667
+TRINITY,3,10,local shift,0.9333333333333333
+TRINITY,3,10,shift + inflation,0.9333333333333333
+TRINITY,3,20,local recal,1.0
+TRINITY,3,20,local shift,1.0
+TRINITY,3,20,shift + inflation,1.0
+TRINITY,3,5,shift + inflation,0.95
+TRINITY,3,10,shift + inflation,1.0
+TRINITY,4,10,local recal,0.9333333333333333
+TRINITY,4,10,local shift,1.0
+TRINITY,4,10,shift + inflation,1.0
+TRINITY,4,20,local recal,1.0
+TRINITY,4,20,local shift,0.8
+TRINITY,4,20,shift + inflation,0.8
+TRINITY,4,5,shift + inflation,0.85
+TRINITY,4,10,shift + inflation,1.0
+TRINITY,5,10,local recal,0.9333333333333333
+TRINITY,5,10,local shift,0.9333333333333333
+TRINITY,5,10,shift + inflation,0.9333333333333333
+TRINITY,5,20,local recal,1.0
+TRINITY,5,20,local shift,1.0
+TRINITY,5,20,shift + inflation,1.0
+TRINITY,5,5,shift + inflation,0.95
+TRINITY,5,10,shift + inflation,0.9333333333333333
+TRINITY,6,10,local recal,1.0
+TRINITY,6,10,local shift,1.0
+TRINITY,6,10,shift + inflation,1.0
+TRINITY,6,20,local recal,1.0
+TRINITY,6,20,local shift,1.0
+TRINITY,6,20,shift + inflation,1.0
+TRINITY,6,5,shift + inflation,1.0
+TRINITY,6,10,shift + inflation,0.9333333333333333
+TRINITY,7,10,local recal,0.9333333333333333
+TRINITY,7,10,local shift,0.9333333333333333
+TRINITY,7,10,shift + inflation,1.0
+TRINITY,7,20,local recal,1.0
+TRINITY,7,20,local shift,1.0
+TRINITY,7,20,shift + inflation,1.0
+TRINITY,7,5,shift + inflation,1.0
+TRINITY,7,10,shift + inflation,1.0
+TRINITY,8,10,local recal,1.0
+TRINITY,8,10,local shift,0.9333333333333333
+TRINITY,8,10,shift + inflation,1.0
+TRINITY,8,20,local recal,0.8
+TRINITY,8,20,local shift,1.0
+TRINITY,8,20,shift + inflation,1.0
+TRINITY,8,5,shift + inflation,0.95
+TRINITY,8,10,shift + inflation,1.0
+TRINITY,9,10,local recal,0.9333333333333333
+TRINITY,9,10,local shift,1.0
+TRINITY,9,10,shift + inflation,1.0
+TRINITY,9,20,local recal,0.8
+TRINITY,9,20,local shift,1.0
+TRINITY,9,20,shift + inflation,1.0
+TRINITY,9,5,shift + inflation,1.0
+TRINITY,9,10,shift + inflation,0.9333333333333333
+UCLA_1,0,10,local recal,1.0
+UCLA_1,0,10,local shift,1.0
+UCLA_1,0,10,shift + inflation,1.0
+UCLA_1,0,20,local recal,0.75
+UCLA_1,0,20,local shift,0.875
+UCLA_1,0,20,shift + inflation,0.875
+UCLA_1,0,5,shift + inflation,1.0
+UCLA_1,0,10,shift + inflation,1.0
+UCLA_1,1,10,local recal,1.0
+UCLA_1,1,10,local shift,1.0
+UCLA_1,1,10,shift + inflation,1.0
+UCLA_1,1,20,local recal,0.75
+UCLA_1,1,20,local shift,0.875
+UCLA_1,1,20,shift + inflation,1.0
+UCLA_1,1,5,shift + inflation,1.0
+UCLA_1,1,10,shift + inflation,1.0
+UCLA_1,2,10,local recal,1.0
+UCLA_1,2,10,local shift,0.8888888888888888
+UCLA_1,2,10,shift + inflation,1.0
+UCLA_1,2,20,local recal,0.875
+UCLA_1,2,20,local shift,0.875
+UCLA_1,2,20,shift + inflation,1.0
+UCLA_1,2,5,shift + inflation,1.0
+UCLA_1,2,10,shift + inflation,1.0
+UCLA_1,3,10,local recal,1.0
+UCLA_1,3,10,local shift,0.9444444444444444
+UCLA_1,3,10,shift + inflation,1.0
+UCLA_1,3,20,local recal,1.0
+UCLA_1,3,20,local shift,1.0
+UCLA_1,3,20,shift + inflation,1.0
+UCLA_1,3,5,shift + inflation,0.9565217391304348
+UCLA_1,3,10,shift + inflation,1.0
+UCLA_1,4,10,local recal,1.0
+UCLA_1,4,10,local shift,1.0
+UCLA_1,4,10,shift + inflation,1.0
+UCLA_1,4,20,local recal,1.0
+UCLA_1,4,20,local shift,1.0
+UCLA_1,4,20,shift + inflation,1.0
+UCLA_1,4,5,shift + inflation,1.0
+UCLA_1,4,10,shift + inflation,0.9444444444444444
+UCLA_1,5,10,local recal,0.8888888888888888
+UCLA_1,5,10,local shift,0.9444444444444444
+UCLA_1,5,10,shift + inflation,1.0
+UCLA_1,5,20,local recal,0.625
+UCLA_1,5,20,local shift,0.875
+UCLA_1,5,20,shift + inflation,1.0
+UCLA_1,5,5,shift + inflation,1.0
+UCLA_1,5,10,shift + inflation,1.0
+UCLA_1,6,10,local recal,0.9444444444444444
+UCLA_1,6,10,local shift,0.9444444444444444
+UCLA_1,6,10,shift + inflation,1.0
+UCLA_1,6,20,local recal,0.75
+UCLA_1,6,20,local shift,1.0
+UCLA_1,6,20,shift + inflation,1.0
+UCLA_1,6,5,shift + inflation,1.0
+UCLA_1,6,10,shift + inflation,1.0
+UCLA_1,7,10,local recal,0.8333333333333334
+UCLA_1,7,10,local shift,0.8888888888888888
+UCLA_1,7,10,shift + inflation,0.9444444444444444
+UCLA_1,7,20,local recal,1.0
+UCLA_1,7,20,local shift,1.0
+UCLA_1,7,20,shift + inflation,1.0
+UCLA_1,7,5,shift + inflation,1.0
+UCLA_1,7,10,shift + inflation,1.0
+UCLA_1,8,10,local recal,0.6666666666666666
+UCLA_1,8,10,local shift,0.9444444444444444
+UCLA_1,8,10,shift + inflation,1.0
+UCLA_1,8,20,local recal,1.0
+UCLA_1,8,20,local shift,1.0
+UCLA_1,8,20,shift + inflation,1.0
+UCLA_1,8,5,shift + inflation,1.0
+UCLA_1,8,10,shift + inflation,1.0
+UCLA_1,9,10,local recal,0.8333333333333334
+UCLA_1,9,10,local shift,0.8333333333333334
+UCLA_1,9,10,shift + inflation,1.0
+UCLA_1,9,20,local recal,1.0
+UCLA_1,9,20,local shift,0.875
+UCLA_1,9,20,shift + inflation,1.0
+UCLA_1,9,5,shift + inflation,1.0
+UCLA_1,9,10,shift + inflation,1.0
+UM_1,0,10,local recal,1.0
+UM_1,0,10,local shift,0.7906976744186046
+UM_1,0,10,shift + inflation,0.9767441860465116
+UM_1,0,20,local recal,0.9090909090909091
+UM_1,0,20,local shift,0.8787878787878788
+UM_1,0,20,shift + inflation,0.9393939393939394
+UM_1,0,30,local recal,1.0
+UM_1,0,30,local shift,0.9565217391304348
+UM_1,0,30,shift + inflation,0.9565217391304348
+UM_1,0,5,shift + inflation,0.9791666666666666
+UM_1,0,10,shift + inflation,0.9069767441860465
+UM_1,1,10,local recal,0.9767441860465116
+UM_1,1,10,local shift,0.9534883720930233
+UM_1,1,10,shift + inflation,0.9767441860465116
+UM_1,1,20,local recal,0.8787878787878788
+UM_1,1,20,local shift,0.8787878787878788
+UM_1,1,20,shift + inflation,0.9696969696969697
+UM_1,1,30,local recal,1.0
+UM_1,1,30,local shift,0.9565217391304348
+UM_1,1,30,shift + inflation,1.0
+UM_1,1,5,shift + inflation,0.9583333333333334
+UM_1,1,10,shift + inflation,0.9767441860465116
+UM_1,2,10,local recal,0.9767441860465116
+UM_1,2,10,local shift,0.9302325581395349
+UM_1,2,10,shift + inflation,0.9767441860465116
+UM_1,2,20,local recal,0.8181818181818182
+UM_1,2,20,local shift,0.8787878787878788
+UM_1,2,20,shift + inflation,0.9393939393939394
+UM_1,2,30,local recal,1.0
+UM_1,2,30,local shift,0.9130434782608695
+UM_1,2,30,shift + inflation,1.0
+UM_1,2,5,shift + inflation,0.9791666666666666
+UM_1,2,10,shift + inflation,0.9767441860465116
+UM_1,3,10,local recal,1.0
+UM_1,3,10,local shift,0.627906976744186
+UM_1,3,10,shift + inflation,1.0
+UM_1,3,20,local recal,1.0
+UM_1,3,20,local shift,0.9393939393939394
+UM_1,3,20,shift + inflation,1.0
+UM_1,3,30,local recal,0.9565217391304348
+UM_1,3,30,local shift,1.0
+UM_1,3,30,shift + inflation,1.0
+UM_1,3,5,shift + inflation,0.9791666666666666
+UM_1,3,10,shift + inflation,0.9767441860465116
+UM_1,4,10,local recal,0.8372093023255814
+UM_1,4,10,local shift,0.8837209302325582
+UM_1,4,10,shift + inflation,0.9534883720930233
+UM_1,4,20,local recal,0.8484848484848485
+UM_1,4,20,local shift,0.8484848484848485
+UM_1,4,20,shift + inflation,0.9393939393939394
+UM_1,4,30,local recal,0.8695652173913043
+UM_1,4,30,local shift,0.9565217391304348
+UM_1,4,30,shift + inflation,1.0
+UM_1,4,5,shift + inflation,0.9791666666666666
+UM_1,4,10,shift + inflation,0.9767441860465116
+UM_1,5,10,local recal,0.813953488372093
+UM_1,5,10,local shift,0.9302325581395349
+UM_1,5,10,shift + inflation,0.9534883720930233
+UM_1,5,20,local recal,1.0
+UM_1,5,20,local shift,0.9696969696969697
+UM_1,5,20,shift + inflation,0.9696969696969697
+UM_1,5,30,local recal,0.9130434782608695
+UM_1,5,30,local shift,0.9565217391304348
+UM_1,5,30,shift + inflation,0.9565217391304348
+UM_1,5,5,shift + inflation,0.9583333333333334
+UM_1,5,10,shift + inflation,0.9302325581395349
+UM_1,6,10,local recal,1.0
+UM_1,6,10,local shift,0.9069767441860465
+UM_1,6,10,shift + inflation,1.0
+UM_1,6,20,local recal,0.9393939393939394
+UM_1,6,20,local shift,0.9393939393939394
+UM_1,6,20,shift + inflation,0.9696969696969697
+UM_1,6,30,local recal,0.9565217391304348
+UM_1,6,30,local shift,0.9565217391304348
+UM_1,6,30,shift + inflation,0.9565217391304348
+UM_1,6,5,shift + inflation,0.9166666666666666
+UM_1,6,10,shift + inflation,0.9069767441860465
+UM_1,7,10,local recal,0.7441860465116279
+UM_1,7,10,local shift,0.9069767441860465
+UM_1,7,10,shift + inflation,0.9534883720930233
+UM_1,7,20,local recal,1.0
+UM_1,7,20,local shift,1.0
+UM_1,7,20,shift + inflation,1.0
+UM_1,7,30,local recal,1.0
+UM_1,7,30,local shift,1.0
+UM_1,7,30,shift + inflation,1.0
+UM_1,7,5,shift + inflation,0.9791666666666666
+UM_1,7,10,shift + inflation,1.0
+UM_1,8,10,local recal,0.8604651162790697
+UM_1,8,10,local shift,0.8837209302325582
+UM_1,8,10,shift + inflation,0.9767441860465116
+UM_1,8,20,local recal,0.9393939393939394
+UM_1,8,20,local shift,0.9393939393939394
+UM_1,8,20,shift + inflation,0.9696969696969697
+UM_1,8,30,local recal,1.0
+UM_1,8,30,local shift,0.9565217391304348
+UM_1,8,30,shift + inflation,1.0
+UM_1,8,5,shift + inflation,0.9791666666666666
+UM_1,8,10,shift + inflation,0.9767441860465116
+UM_1,9,10,local recal,0.9069767441860465
+UM_1,9,10,local shift,0.8372093023255814
+UM_1,9,10,shift + inflation,0.9534883720930233
+UM_1,9,20,local recal,0.9696969696969697
+UM_1,9,20,local shift,0.8484848484848485
+UM_1,9,20,shift + inflation,0.9696969696969697
+UM_1,9,30,local recal,0.9130434782608695
+UM_1,9,30,local shift,0.8260869565217391
+UM_1,9,30,shift + inflation,0.9565217391304348
+UM_1,9,5,shift + inflation,1.0
+UM_1,9,10,shift + inflation,1.0
+UM_2,0,10,local recal,1.0
+UM_2,0,10,local shift,1.0
+UM_2,0,10,shift + inflation,1.0
+UM_2,0,5,shift + inflation,1.0
+UM_2,0,10,shift + inflation,1.0
+UM_2,1,10,local recal,0.7272727272727273
+UM_2,1,10,local shift,0.7272727272727273
+UM_2,1,10,shift + inflation,0.9090909090909091
+UM_2,1,5,shift + inflation,1.0
+UM_2,1,10,shift + inflation,0.9090909090909091
+UM_2,2,10,local recal,0.9090909090909091
+UM_2,2,10,local shift,0.9090909090909091
+UM_2,2,10,shift + inflation,1.0
+UM_2,2,5,shift + inflation,1.0
+UM_2,2,10,shift + inflation,1.0
+UM_2,3,10,local recal,1.0
+UM_2,3,10,local shift,0.8181818181818182
+UM_2,3,10,shift + inflation,1.0
+UM_2,3,5,shift + inflation,0.9375
+UM_2,3,10,shift + inflation,1.0
+UM_2,4,10,local recal,1.0
+UM_2,4,10,local shift,0.7272727272727273
+UM_2,4,10,shift + inflation,0.9090909090909091
+UM_2,4,5,shift + inflation,0.9375
+UM_2,4,10,shift + inflation,0.9090909090909091
+UM_2,5,10,local recal,0.5454545454545454
+UM_2,5,10,local shift,0.7272727272727273
+UM_2,5,10,shift + inflation,0.8181818181818182
+UM_2,5,5,shift + inflation,0.9375
+UM_2,5,10,shift + inflation,1.0
+UM_2,6,10,local recal,1.0
+UM_2,6,10,local shift,0.9090909090909091
+UM_2,6,10,shift + inflation,1.0
+UM_2,6,5,shift + inflation,1.0
+UM_2,6,10,shift + inflation,0.9090909090909091
+UM_2,7,10,local recal,0.9090909090909091
+UM_2,7,10,local shift,0.6363636363636364
+UM_2,7,10,shift + inflation,0.9090909090909091
+UM_2,7,5,shift + inflation,1.0
+UM_2,7,10,shift + inflation,1.0
+UM_2,8,10,local recal,1.0
+UM_2,8,10,local shift,1.0
+UM_2,8,10,shift + inflation,1.0
+UM_2,8,5,shift + inflation,1.0
+UM_2,8,10,shift + inflation,1.0
+UM_2,9,10,local recal,0.9090909090909091
+UM_2,9,10,local shift,0.7272727272727273
+UM_2,9,10,shift + inflation,0.8181818181818182
+UM_2,9,5,shift + inflation,0.9375
+UM_2,9,10,shift + inflation,1.0
+USM,0,10,local recal,0.84
+USM,0,10,local shift,0.84
+USM,0,10,shift + inflation,0.92
+USM,0,20,local recal,0.6666666666666666
+USM,0,20,local shift,0.7333333333333333
+USM,0,20,shift + inflation,0.9333333333333333
+USM,0,30,local recal,0.4
+USM,0,30,local shift,0.6
+USM,0,30,shift + inflation,1.0
+USM,0,5,shift + inflation,0.9333333333333333
+USM,0,10,shift + inflation,0.92
+USM,1,10,local recal,1.0
+USM,1,10,local shift,1.0
+USM,1,10,shift + inflation,1.0
+USM,1,20,local recal,1.0
+USM,1,20,local shift,1.0
+USM,1,20,shift + inflation,1.0
+USM,1,30,local recal,1.0
+USM,1,30,local shift,1.0
+USM,1,30,shift + inflation,1.0
+USM,1,5,shift + inflation,0.9333333333333333
+USM,1,10,shift + inflation,1.0
+USM,2,10,local recal,1.0
+USM,2,10,local shift,1.0
+USM,2,10,shift + inflation,1.0
+USM,2,20,local recal,0.9333333333333333
+USM,2,20,local shift,0.9333333333333333
+USM,2,20,shift + inflation,0.9333333333333333
+USM,2,30,local recal,1.0
+USM,2,30,local shift,1.0
+USM,2,30,shift + inflation,1.0
+USM,2,5,shift + inflation,1.0
+USM,2,10,shift + inflation,1.0
+USM,3,10,local recal,0.84
+USM,3,10,local shift,0.84
+USM,3,10,shift + inflation,0.96
+USM,3,20,local recal,0.9333333333333333
+USM,3,20,local shift,0.8666666666666667
+USM,3,20,shift + inflation,0.9333333333333333
+USM,3,30,local recal,1.0
+USM,3,30,local shift,0.8
+USM,3,30,shift + inflation,1.0
+USM,3,5,shift + inflation,1.0
+USM,3,10,shift + inflation,1.0
+USM,4,10,local recal,0.92
+USM,4,10,local shift,0.8
+USM,4,10,shift + inflation,0.92
+USM,4,20,local recal,0.9333333333333333
+USM,4,20,local shift,0.8666666666666667
+USM,4,20,shift + inflation,1.0
+USM,4,30,local recal,1.0
+USM,4,30,local shift,1.0
+USM,4,30,shift + inflation,1.0
+USM,4,5,shift + inflation,0.9
+USM,4,10,shift + inflation,0.92
+USM,5,10,local recal,0.84
+USM,5,10,local shift,0.8
+USM,5,10,shift + inflation,1.0
+USM,5,20,local recal,1.0
+USM,5,20,local shift,0.8
+USM,5,20,shift + inflation,0.9333333333333333
+USM,5,30,local recal,1.0
+USM,5,30,local shift,1.0
+USM,5,30,shift + inflation,1.0
+USM,5,5,shift + inflation,0.8666666666666667
+USM,5,10,shift + inflation,1.0
+USM,6,10,local recal,0.88
+USM,6,10,local shift,1.0
+USM,6,10,shift + inflation,1.0
+USM,6,20,local recal,0.9333333333333333
+USM,6,20,local shift,0.9333333333333333
+USM,6,20,shift + inflation,1.0
+USM,6,30,local recal,1.0
+USM,6,30,local shift,1.0
+USM,6,30,shift + inflation,1.0
+USM,6,5,shift + inflation,1.0
+USM,6,10,shift + inflation,1.0
+USM,7,10,local recal,0.8
+USM,7,10,local shift,0.84
+USM,7,10,shift + inflation,0.96
+USM,7,20,local recal,1.0
+USM,7,20,local shift,0.8666666666666667
+USM,7,20,shift + inflation,0.9333333333333333
+USM,7,30,local recal,1.0
+USM,7,30,local shift,0.8
+USM,7,30,shift + inflation,0.8
+USM,7,5,shift + inflation,1.0
+USM,7,10,shift + inflation,0.96
+USM,8,10,local recal,1.0
+USM,8,10,local shift,0.96
+USM,8,10,shift + inflation,1.0
+USM,8,20,local recal,0.8666666666666667
+USM,8,20,local shift,0.8666666666666667
+USM,8,20,shift + inflation,0.9333333333333333
+USM,8,30,local recal,1.0
+USM,8,30,local shift,1.0
+USM,8,30,shift + inflation,1.0
+USM,8,5,shift + inflation,0.9666666666666667
+USM,8,10,shift + inflation,0.96
+USM,9,10,local recal,0.88
+USM,9,10,local shift,0.76
+USM,9,10,shift + inflation,1.0
+USM,9,20,local recal,0.8
+USM,9,20,local shift,0.7333333333333333
+USM,9,20,shift + inflation,0.9333333333333333
+USM,9,30,local recal,1.0
+USM,9,30,local shift,0.8
+USM,9,30,shift + inflation,1.0
+USM,9,5,shift + inflation,1.0
+USM,9,10,shift + inflation,1.0
+YALE,0,10,local recal,1.0
+YALE,0,10,local shift,1.0
+YALE,0,10,shift + inflation,1.0
+YALE,0,5,shift + inflation,1.0
+YALE,0,10,shift + inflation,1.0
+YALE,1,10,local recal,0.5555555555555556
+YALE,1,10,local shift,1.0
+YALE,1,10,shift + inflation,1.0
+YALE,1,5,shift + inflation,1.0
+YALE,1,10,shift + inflation,1.0
+YALE,2,10,local recal,1.0
+YALE,2,10,local shift,1.0
+YALE,2,10,shift + inflation,1.0
+YALE,2,5,shift + inflation,1.0
+YALE,2,10,shift + inflation,1.0
+YALE,3,10,local recal,0.8888888888888888
+YALE,3,10,local shift,1.0
+YALE,3,10,shift + inflation,1.0
+YALE,3,5,shift + inflation,1.0
+YALE,3,10,shift + inflation,1.0
+YALE,4,10,local recal,1.0
+YALE,4,10,local shift,1.0
+YALE,4,10,shift + inflation,1.0
+YALE,4,5,shift + inflation,1.0
+YALE,4,10,shift + inflation,1.0
+YALE,5,10,local recal,0.8888888888888888
+YALE,5,10,local shift,1.0
+YALE,5,10,shift + inflation,1.0
+YALE,5,5,shift + inflation,1.0
+YALE,5,10,shift + inflation,1.0
+YALE,6,10,local recal,0.7777777777777778
+YALE,6,10,local shift,1.0
+YALE,6,10,shift + inflation,1.0
+YALE,6,5,shift + inflation,1.0
+YALE,6,10,shift + inflation,1.0
+YALE,7,10,local recal,0.8888888888888888
+YALE,7,10,local shift,0.8888888888888888
+YALE,7,10,shift + inflation,1.0
+YALE,7,5,shift + inflation,1.0
+YALE,7,10,shift + inflation,1.0
+YALE,8,10,local recal,0.8888888888888888
+YALE,8,10,local shift,1.0
+YALE,8,10,shift + inflation,1.0
+YALE,8,5,shift + inflation,1.0
+YALE,8,10,shift + inflation,1.0
+YALE,9,10,local recal,0.3333333333333333
+YALE,9,10,local shift,0.8888888888888888
+YALE,9,10,shift + inflation,0.8888888888888888
+YALE,9,5,shift + inflation,1.0
+YALE,9,10,shift + inflation,1.0

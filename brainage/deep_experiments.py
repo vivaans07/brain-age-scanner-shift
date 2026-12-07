@@ -1,0 +1,273 @@
+"""Experiments for the three "go deeper" questions. All leave one ABIDE site
+out, fit on healthy controls from the other sites, and test at the held-out site.
+
+Option 2 (how many local scans):  run_scan_count
+Option 1 (calibrate on patients): run_patient_calibration
+Option 3 (age-fair intervals):    run_age_fair
+"""
+import copy
+import zlib
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+from .deep import (BAND_NAMES, SourceFit, band_of, invert, local_only_pac_rank,
+                   offset_aware_threshold, split_threshold)
+from .features import feature_columns
+
+ALPHA = 0.10
+DELTA = 0.10
+MIN_TARGET_CONTROLS = 15
+MIN_TEST_AFTER_K = 5
+
+
+def targets_of(df):
+    c = df[df.control].site.value_counts()
+    return sorted(c[c >= MIN_TARGET_CONTROLS].index)
+
+
+def _summ(age, lo, hi):
+    """Per-draw summary: coverage, width, and coverage per true-age band."""
+    cov = (lo <= age) & (age <= hi)
+    w = hi - lo
+    from scipy.stats import binom
+    n = len(age)
+    out = dict(n_test=n, coverage=cov.mean(),
+               # chance a method with exactly 90% coverage would still score < 85%
+               # on this many test scans: the noise floor for "bad draws"
+               ref_below85=binom.cdf(np.ceil(0.85 * n) - 1, n, 0.9),
+               width=np.median(w) if np.isfinite(w).all() else np.inf,
+               infinite=bool(~np.isfinite(w).all()))
+    b = band_of(age)
+    for i, name in enumerate(BAND_NAMES):
+        out[f"n_{name}"] = int((b == i).sum())
+        out[f"cov_{name}"] = cov[b == i].mean() if (b == i).any() else np.nan
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Option 2: how many healthy local scans are enough?
+# ---------------------------------------------------------------------------
+K_GRID = [3, 5, 10, 15, 20]
+
+
+def run_scan_count(df, n_draws=100, seed=0):
+    F = feature_columns(df)
+    rows = []
+    for t in targets_of(df):
+        s0 = zlib.crc32(t.encode()) % 997 + seed
+        rng = np.random.default_rng(s0)
+        ctl = df[df.control]
+        src, tgt = ctl[ctl.site != t], ctl[ctl.site == t]
+        fit = SourceFit(src, F, seed=s0)
+        fit0 = copy.copy(fit).fit_bias(False)
+        a = tgt.age.values
+        p = fit.predict_log(tgt[F].values)
+        r_adj = np.log(a) - p - fit.g(a)        # residual after age correction
+        r_raw = np.log(a) - p
+
+        def add(method, k, draw, lo, hi, idx):
+            rows.append(dict(site=t, method=method, k=k, draw=draw, **_summ(a[idx], lo, hi)))
+
+        all_idx = np.arange(len(a))
+        # Main methods use the plain residual (no age correction): this question is
+        # about average coverage, where the age correction only widens intervals.
+        # One age-corrected variant is kept for comparison (see run_age_fair).
+        q = split_threshold(fit.r_random, ALPHA)
+        add("no fix", 0, 0, *invert(p, fit0, 0.0, q), all_idx)
+        b0 = fit0.r_minus_g.mean()
+        q = split_threshold(fit0.r_minus_g - b0, ALPHA)
+        add("site-aware width, no local scans", 0, 0, *invert(p, fit0, b0, q), all_idx)
+
+        for k in K_GRID:
+            if len(a) - k < MIN_TEST_AFTER_K:
+                continue
+            q_plain = split_threshold(fit0.e, ALPHA)
+            q_marg = offset_aware_threshold(fit0.e, fit0.e, k, ALPHA, rng=rng)
+            q_pac = offset_aware_threshold(fit0.e, fit0.e, k, ALPHA, delta=DELTA, rng=rng)
+            q_pac_g = offset_aware_threshold(fit.e, fit.e, k, ALPHA, delta=DELTA, rng=rng)
+            rank = local_only_pac_rank(k, ALPHA, DELTA)
+            for d in range(n_draws):
+                perm = rng.permutation(len(a))
+                loc, te = perm[:k], perm[k:]
+                b = r_raw[loc].mean()
+                add("shift, source width", k, d, *invert(p[te], fit0, b, q_plain), te)
+                add("shift, + offset error (average guarantee)", k, d,
+                    *invert(p[te], fit0, b, q_marg), te)
+                add("shift, 90/90 guarantee", k, d, *invert(p[te], fit0, b, q_pac), te)
+                add("shift, 90/90 guarantee, age-corrected", k, d,
+                    *invert(p[te], fit, r_adj[loc].mean(), q_pac_g), te)
+                # Adaptive: the same k local scans also test the "constant offset"
+                # assumption. If their residuals trend with age, switch to the
+                # age-corrected interval.
+                if k >= 5 and stats.pearsonr(np.log(a[loc]), r_raw[loc])[1] < 0.10:
+                    lo, hi = invert(p[te], fit, r_adj[loc].mean(), q_pac_g)
+                    switched = True
+                else:
+                    lo, hi = invert(p[te], fit0, b, q_pac)
+                    switched = False
+                add("shift, 90/90 guarantee, adaptive", k, d, lo, hi, te)
+                rows[-1]["switched"] = switched
+                q_loc = split_threshold(r_raw[loc], ALPHA)
+                add("local scans only", k, d, *invert(p[te], fit0, 0.0, q_loc), te)
+                sl = np.sort(np.abs(r_raw[loc]))
+                q_lp = np.inf if rank is None else sl[rank - 1]
+                add("local scans only, 90/90 guarantee", k, d, *invert(p[te], fit0, 0.0, q_lp), te)
+        print(t, len(a), flush=True)
+    return pd.DataFrame(rows)
+
+
+def scan_count_curve(e, ks=range(1, 41), alpha=ALPHA, delta=DELTA, age=25.0, rng=None):
+    """Theory curve: interval width (years, at a given age) needed for each k."""
+    rng = rng or np.random.default_rng(0)
+    w = lambda q: age * (np.exp(q) - np.exp(-q)) if np.isfinite(q) else np.inf
+    out = []
+    e_sorted = np.sort(np.abs(e))
+    for k in ks:
+        r = local_only_pac_rank(k, alpha, delta)
+        out.append(dict(k=k,
+                        shift_average=w(offset_aware_threshold(e, e, k, alpha, rng=rng)),
+                        shift_90_90=w(offset_aware_threshold(e, e, k, alpha, delta=delta, rng=rng)),
+                        local_only_90_90=np.inf if r is None else
+                        w(np.quantile(e_sorted, r / (k + 1)))))
+    return pd.DataFrame(out)
+
+
+# ---------------------------------------------------------------------------
+# Option 1: calibrate on the hospital's own patient scans
+# ---------------------------------------------------------------------------
+PI_GRID = [0.0, 0.2, 0.4, 0.6, 0.8]      # share of patients with the disease
+D_GRID = [3.0, 5.0, 8.0]                 # years the disease adds to brain age
+MIN_PATIENTS = 10
+K_HEALTHY = 10
+
+
+def offset_mixture_em(r, sigma, pi_max=0.8, iters=200):
+    """Site offset from patient residuals r = log age - prediction, assuming
+    a share pi of them have a disease that makes the brain look older (lower r).
+    Two normal components with known spread sigma (from the source sites):
+    healthy mean b, diseased mean b - delta, delta >= 0. Returns b."""
+    b, delta, pi = np.quantile(r, 0.75), max(np.quantile(r, 0.75) - np.quantile(r, 0.25), 1e-3), 0.3
+    for _ in range(iters):
+        lh = (1 - pi) * np.exp(-0.5 * ((r - b) / sigma) ** 2)
+        ld = pi * np.exp(-0.5 * ((r - b + delta) / sigma) ** 2)
+        w = lh / np.maximum(lh + ld, 1e-300)            # P(healthy | r)
+        pi = min(1 - w.mean(), pi_max)
+        b_new = (w * r).sum() / max(w.sum(), 1e-9)
+        dis = 1 - w
+        delta = max(b_new - (dis * r).sum() / max(dis.sum(), 1e-9), 0.0)
+        if abs(b_new - b) < 1e-7:
+            b = b_new
+            break
+        b = b_new
+    return b
+
+
+def patient_offsets(r, e):
+    """All label-free (no healthy scans) offset estimators."""
+    return {
+        "patients, mean": r.mean(),
+        "patients, median": np.median(r),
+        "patients, upper quartile matched": np.quantile(r, 0.75) - np.quantile(e, 0.75),
+        "patients, two-group model": offset_mixture_em(r, e.std()),
+    }
+
+
+def run_patient_calibration(df, n_draws=200, seed=0):
+    F = feature_columns(df)
+    rows = []
+    for t in targets_of(df):
+        pat = df[(df.site == t) & ~df.control]
+        if len(pat) < MIN_PATIENTS:
+            continue
+        s0 = zlib.crc32(t.encode()) % 997 + seed
+        rng = np.random.default_rng(s0)
+        ctl = df[df.control]
+        src, tgt = ctl[ctl.site != t], ctl[ctl.site == t]
+        fit0 = SourceFit(src, F, seed=s0, age_bias=False)
+        a_c, a_p = tgt.age.values, pat.age.values
+        p_c, p_p0 = fit0.predict_log(tgt[F].values), fit0.predict_log(pat[F].values)
+        r_c = np.log(a_c) - p_c
+        b_true = r_c.mean()                 # offset as seen on all healthy controls
+        q = offset_aware_threshold(fit0.e, fit0.e, K_HEALTHY, ALPHA, rng=rng)
+        for pi in PI_GRID:
+            for dd in (D_GRID if pi > 0 else [0.0]):
+                for d in range(n_draws):
+                    sick = rng.random(len(a_p)) < pi
+                    # disease: the scan looks dd years older than the brain it came from
+                    p_p = np.where(sick, np.log(np.exp(p_p0) + dd), p_p0)
+                    r_p = np.log(a_p) - p_p
+                    hc = rng.permutation(len(a_c))
+                    ests = {"no fix": 0.0,
+                            f"{K_HEALTHY} healthy local scans": r_c[hc[:K_HEALTHY]].mean()}
+                    ests.update(patient_offsets(r_p, fit0.e))
+                    for name, b in ests.items():
+                        test_c = hc[K_HEALTHY:] if "healthy" in name else np.arange(len(a_c))
+                        lo_c, hi_c = invert(p_c[test_c], fit0, b, q)
+                        lo_p, hi_p = invert(p_p, fit0, b, q)
+                        # brain age gap after the offset fix, in years: corrected brain age - age
+                        gap = np.exp(p_p + b) - a_p
+                        rows.append(dict(
+                            site=t, pi=pi, disease_years=dd, draw=d, method=name,
+                            n_patients=len(a_p), n_sick=int(sick.sum()),
+                            offset_error=b - b_true,
+                            control_coverage=((lo_c <= a_c[test_c]) & (a_c[test_c] <= hi_c)).mean(),
+                            # flagged: brain looks older than the interval allows
+                            sick_flagged=(a_p[sick] < lo_p[sick]).mean() if sick.any() else np.nan,
+                            healthy_patient_flagged=(a_p[~sick] < lo_p[~sick]).mean() if (~sick).any() else np.nan,
+                            gap_sick=gap[sick].mean() if sick.any() else np.nan,
+                            gap_healthy_patients=gap[~sick].mean() if (~sick).any() else np.nan))
+        print(t, len(a_p), flush=True)
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------
+# Option 3: age-fair intervals
+# ---------------------------------------------------------------------------
+def run_age_fair(df, n_draws=50, seed=0, k=K_HEALTHY):
+    """Coverage by true-age band at a new hospital, k healthy local scans used
+    for the site offset in every method, so only the shape of the interval differs."""
+    F = feature_columns(df)
+    rows = []
+    for t in targets_of(df):
+        s0 = zlib.crc32(t.encode()) % 997 + seed
+        rng = np.random.default_rng(s0)
+        ctl = df[df.control]
+        src, tgt = ctl[ctl.site != t], ctl[ctl.site == t]
+        if len(tgt) - k < MIN_TEST_AFTER_K:
+            continue
+        fit = SourceFit(src, F, seed=s0)
+        fit0 = copy.copy(fit).fit_bias(False)
+        a = tgt.age.values
+        p = fit.predict_log(tgt[F].values)
+        r_raw, r_adj = np.log(a) - p, np.log(a) - p - fit.g(a)
+
+        # thresholds, all with the k-scan offset error folded in (average guarantee)
+        def per_band(e, band):
+            return [offset_aware_threshold(e, e[band == i] if (band == i).sum() >= 10 else e,
+                                           k, ALPHA, rng=rng) for i in range(4)]
+        q_single0 = offset_aware_threshold(fit0.e, fit0.e, k, ALPHA, rng=rng)
+        q_single = offset_aware_threshold(fit.e, fit.e, k, ALPHA, rng=rng)
+        # predicted-age bands of the source scans (what Mondrian-by-prediction uses)
+        src_pred_age = np.exp(np.log(fit.src_age) - fit.r)
+        q_pred_band = per_band(fit0.e, band_of(src_pred_age))
+        q_true_band = per_band(fit.e, fit.e_band)
+        n_band = np.bincount(fit.e_band, minlength=4)
+        for d in range(n_draws):
+            perm = rng.permutation(len(a))
+            loc, te = perm[:k], perm[k:]
+            b0, b = r_raw[loc].mean(), r_adj[loc].mean()
+
+            def add(method, lo, hi):
+                rows.append(dict(site=t, draw=d, method=method, **_summ(a[te], lo, hi)))
+            add("shift, one width for all ages", *invert(p[te], fit0, b0, q_single0))
+            # Mondrian on predicted age: width depends on the scan's predicted band
+            qb = np.asarray(q_pred_band)[band_of(np.exp(p[te] + b0))]
+            add("shift, width by predicted age", np.exp(p[te] + b0 - qb), np.exp(p[te] + b0 + qb))
+            add("age-corrected, one width", *invert(p[te], fit, b, q_single))
+            add("age-corrected, width by true age (label-conditional)", *invert(p[te], fit, b, q_true_band))
+        print(t, flush=True)
+    out = pd.DataFrame(rows)
+    out.attrs["source_band_counts"] = n_band.tolist()
+    return out

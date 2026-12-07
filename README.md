@@ -24,6 +24,16 @@ Leave-one-site-out across 17 ABIDE sites (healthy controls only, 20 random split
 4. **10 local healthy scans are enough to recalibrate.** With 10 healthy controls from the new site, the worst site recovers from 62% to 85%, and to 88% or better with 15 to 20. Normative brain charts usually ask for about 30 site-matched controls. The cost is width: intervals grow from about 11 to 13 years.
 5. **Ages over 30 are under-covered everywhere (about 53%),** even on familiar scanners, because ABIDE has few adults over 30. The guarantee is about the average person, and it can fail badly for a minority age group. This is the most important limitation and the next thing to fix.
 
+## Second stage: going deeper
+
+Three follow-up questions, written up in plain language in [docs/second_stage.md](docs/second_stage.md):
+
+- **How many local scans are enough?** With 5 healthy scans, a 90/90 margin and an age check that uses the same scans, average coverage is 94% and the worst of 17 hospitals stays above 83% (no fix: 59%). A formal per-hospital guarantee from local scans alone needs 22.
+- **Can a hospital calibrate on its own patients?** Yes, until about 40% of them have the disease: matching the upper quartile of patient errors gets within 1 point of healthy-volunteer coverage. Past half diseased, no label-free method can separate the disease from the scanner.
+- **Can intervals be fair across ages?** Over-30 coverage rises from 52% to 86% by correcting the model's pull toward the mean age inside the interval, at the cost of wider adult intervals. Binning by predicted age only reaches 57%.
+
+![Scan count](results/deep/fig_scan_count.png)
+
 ## Why it matters for clinical AI
 
 Models are trained at a few hospitals and deployed at many. A model's uncertainty estimate is only useful if it is still correct at the new hospital. This project shows a simple monitoring and repair recipe: collect a small set of healthy local scans when a model goes live at a new site, check coverage, and recalibrate on those scans rather than on patients.
@@ -57,17 +67,22 @@ brainage/features.py      FreeSurfer stats -> feature table, QC filtering
 brainage/model.py         ridge brain age model and the scan embedding
 brainage/conformal.py     split, weighted and local conformal methods; Wilson CIs
 brainage/experiment.py    leave-one-site-out experiment and all fixes
+brainage/deep.py          second stage: offset + age-bias model, guarantees, interval inversion
+brainage/deep_experiments.py  scan-count, patient-calibration and age-fair experiments
+pilots/                   exploratory pilots that motivated the second stage
+docs/second_stage.md      plain-language write-up of the second stage
 scripts/                  download, build features, run, summarize
 results/summary.md        all tables
 results/*.png             figures
+results/deep/             second-stage tables and figures
 ```
 
-Reproduce everything with `pip install -r requirements.txt && ./run_all.sh` (about 5 minutes on a laptop CPU, no GPU).
+Reproduce everything with `pip install -r requirements.txt && ./run_all.sh` (about 10 minutes on a laptop CPU, no GPU).
 
 ## Limitations and next steps
 
 - **Features, not images.** The model uses FreeSurfer summaries rather than a 3D CNN on raw scans, so it ran on a CPU. A CNN would lower error, and its embedding is the natural input for reweighting. That is the next step on a GPU.
-- **Age-conditional coverage.** Conformalized quantile regression, or calibrating within age bands, should fix the under-coverage over age 30.
+- **Age-conditional coverage.** Addressed in the second stage; ABIDE has few adults, so OpenBHB is needed to confirm it.
 - **Small sites.** Many ABIDE sites have 15 to 30 healthy scans, so per-site coverage is noisy. OpenBHB (71 sites, 5,330 controls) would give tighter estimates.
 - **Site equals scanner plus protocol plus population.** ABIDE sites differ in more than hardware. The age-matched check separates age effects, but not every other difference.
 - **Patient arm.** The autism comparison is close to null; Alzheimer's data (ADNI, OASIS-3) is needed for a real disease test.
