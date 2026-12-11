@@ -93,3 +93,32 @@ def test_recipe_runs_every_branch():
         cal = calibrate_new_site(src, F, **kw)
         lo, hi = cal.interval(tgt.iloc[30:][F].values)
         assert np.all(lo < hi) and cal.log
+
+
+def test_combat_removes_known_site_shift():
+    """Three sites with known per-feature shifts and scales; a new site
+    harmonized from 10 scans should land back near the reference, and the
+    age signal should survive."""
+    from brainage.harmonize import ComBat
+    rng = np.random.default_rng(0)
+    p = 40
+    beta = rng.normal(0, 0.3, p)
+
+    def site(n, shift, scale, lo, hi):
+        age = rng.uniform(lo, hi, n)
+        z = 1 + np.outer(np.log(age) - 3, beta) + shift + scale * rng.normal(0, 0.1, (n, p))
+        return z, age
+
+    parts = [site(80, 0.0, 1.0, 8, 40), site(80, 0.05, 1.3, 10, 30), site(80, -0.05, 0.8, 15, 50)]
+    Z = np.vstack([z for z, _ in parts]); age = np.concatenate([a for _, a in parts])
+    sid = np.repeat([0, 1, 2], 80)
+    cb = ComBat().fit(Z, age, sid)
+    new_shift = rng.normal(0.3, 0.05, p)
+    Zn, an = site(60, new_shift, 1.0, 10, 30)
+    gd = cb.estimate_site(Zn[:10], an[:10])
+    Zh = cb.harmonize(Zn[10:], gd)
+    resid_before = np.abs((Zn[10:] - cb._mean(an[10:])).mean(0)).mean()
+    resid_after = np.abs((Zh - cb._mean(an[10:])).mean(0)).mean()
+    assert resid_after < 0.25 * resid_before
+    # age signal kept: harmonized features still track age
+    assert np.corrcoef(Zh @ beta, np.log(an[10:]))[0, 1] > 0.9

@@ -40,6 +40,8 @@ Three follow-up questions, written up in plain language in [docs/second_stage.md
 
 - **Would a stronger model fix it?** No. Kernel SVR and gradient boosting fit familiar sites as well as ridge but their error grows about 30% at new sites (ridge: 17%), they shift more and pull harder toward the mean age. Quantile regression (CQR) over-covers the young with intervals 40% wider and still covers adults over 30 less well than the age-corrected inversion. See [docs/model_comparison.md](docs/model_comparison.md).
 
+- **Does ComBat harmonization fix it instead?** With an age term, ComBat from 10 local scans restores average coverage (90%), the same as the output shift, but leaves 7% of the site offset and more error (3.3 vs 2.8 years). Without an age term it erases real age differences: coverage falls to 12% at an adult site. See [docs/combat_harmonization.md](docs/combat_harmonization.md).
+
 ![Scan count](results/deep/fig_scan_count.png)
 
 ## Why it matters for clinical AI
@@ -88,6 +90,9 @@ docs/new_site_recipe.md   write-up and walkthrough on held-out sites
 brainage/models.py        kernel SVR, gradient boosting, ensemble, quantile models
 scripts/run_models.py     model comparison and CQR over held-out sites
 docs/model_comparison.md  write-up: stronger models and quantile regression
+brainage/harmonize.py     ComBat harmonization, including a new site from a few scans
+scripts/run_combat.py     ComBat vs output shift over held-out sites
+docs/combat_harmonization.md  write-up: ComBat harmonization
 tests/                    checks of the statistical building blocks (python -m pytest -q)
 scripts/                  download, build features, run, summarize
 results/summary.md        all tables
@@ -110,4 +115,5 @@ Reproduce everything with `pip install -r requirements.txt && ./run_all.sh` (abo
 - Ernsting et al., 2023: conformal brain age intervals, calibration assumed to match test data. [arXiv:2302.05304](https://arxiv.org/abs/2302.05304)
 - Lambert et al., MICCAI 2024: weighted conformal with latent-feature density ratios, applied to brain tumor volume.
 - Tibshirani, Barber, Candès and Ramdas, 2019: conformal prediction under covariate shift.
+- Fortin et al., 2018: ComBat harmonization of cortical thickness across scanners. Johnson, Li and Rabinovic, 2007: the original ComBat.
 - Di Martino et al., 2014: the ABIDE dataset.

@@ -408,3 +408,118 @@ def run_cqr(df, n_draws=50, seed=0, k=K_HEALTHY):
                              **_summ(a[te], *invert(p_r[te], fit, r_adj[loc].mean(), q_single))))
         print(t, flush=True)
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------
+# ComBat harmonization vs the k-scan output shift
+# ---------------------------------------------------------------------------
+COMBAT_METHODS = ["no fix", "output shift, average", "output shift, 90/90",
+                  "ComBat, no age term", "ComBat, location", "ComBat, location + scale",
+                  "ComBat, location + scale, true age (not usable)"]
+
+
+def _zmodel():
+    from sklearn.linear_model import RidgeCV
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    return make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-2, 4, 30)))
+
+
+def _combat_fit(Z, age, site, use_age=True):
+    from .harmonize import ComBat
+    cb = ComBat(use_age=use_age)
+    Zh = cb.fit_transform(Z, age, site)
+    return cb, _zmodel().fit(Zh, np.log(age))
+
+
+def _combat_predict(cb, m, Zk, ak, Zt, variant):
+    """Harmonize a site from its k scans (Zk, ages ak), predict log age for Zt."""
+    gd = cb.estimate_site(Zk, ak)
+    p_loc = m.predict(cb.harmonize(Zt, gd))
+    if variant in ("loc", "noage"):
+        return p_loc
+    return m.predict(cb.harmonize(Zt, gd, scale=True, age=np.exp(p_loc)))
+
+
+def _combat_oof(Z, age, site, k, variant, rng, n_rep=3):
+    """Site-grouped out-of-fold residuals where each held-out training site is
+    harmonized from k of its own scans, as a new site would be."""
+    from sklearn.model_selection import GroupKFold
+    res = []
+    for tr, te in GroupKFold(5).split(Z, age, site):
+        cb, m = _combat_fit(Z[tr], age[tr], site[tr], use_age=variant != "noage")
+        for s in np.unique(site[te]):
+            i = te[site[te] == s]
+            if len(i) <= k:
+                continue
+            for _ in range(n_rep):
+                perm = rng.permutation(i)
+                loc, rest = perm[:k], perm[k:]
+                if variant == "oracle":
+                    gd = cb.estimate_site(Z[loc], age[loc])
+                    p = m.predict(cb.harmonize(Z[rest], gd, scale=True, age=age[rest]))
+                else:
+                    p = _combat_predict(cb, m, Z[loc], age[loc], Z[rest], variant)
+                res.append(np.log(age[rest]) - p)
+    return np.concatenate(res)
+
+
+def run_combat(df, n_draws=100, seed=0, k=K_HEALTHY):
+    """Does harmonizing the features from k local healthy scans (ComBat) keep
+    90% intervals valid at a new site, compared with shifting the output?"""
+    from sklearn.model_selection import GroupKFold, KFold
+    F = feature_columns(df)
+    variants = {"ComBat, no age term": "noage", "ComBat, location": "loc",
+                "ComBat, location + scale": "scale",
+                "ComBat, location + scale, true age (not usable)": "oracle"}
+    rows = []
+    for t in targets_of(df):
+        s0 = zlib.crc32(t.encode()) % 997 + seed
+        rng = np.random.default_rng(s0)
+        ctl = df[df.control]
+        src, tgt = ctl[ctl.site != t], ctl[ctl.site == t]
+        if len(tgt) - k < MIN_TEST_AFTER_K:
+            continue
+        Z = np.log1p(np.clip(src[F].values, 0, None))
+        Zt = np.log1p(np.clip(tgt[F].values, 0, None))
+        age, g, a = src.age.values, src.site.values, tgt.age.values
+        y = np.log(age)
+        # plain model: no-fix threshold from random folds, offset noise from site folds
+        m0 = _zmodel().fit(Z, y)
+        p0 = m0.predict(Zt)
+        oof_r, oof_s = np.empty_like(y), np.empty_like(y)
+        for tr, te in KFold(5, shuffle=True, random_state=s0).split(Z):
+            oof_r[te] = _zmodel().fit(Z[tr], y[tr]).predict(Z[te])
+        for tr, te in GroupKFold(5).split(Z, y, g):
+            oof_s[te] = _zmodel().fit(Z[tr], y[tr]).predict(Z[te])
+        r_s = y - oof_s
+        e = r_s - pd.Series(r_s).groupby(g).transform("mean").values
+        q = {"no fix": split_threshold(y - oof_r, ALPHA),
+             "output shift, average": offset_aware_threshold(e, e, k, ALPHA, rng=rng),
+             "output shift, 90/90": offset_aware_threshold(e, e, k, ALPHA, delta=DELTA, rng=rng)}
+        fits = {}
+        for name, v in variants.items():
+            q[name] = split_threshold(_combat_oof(Z, age, g, k, v, rng), ALPHA)
+            fits[name] = _combat_fit(Z, age, g, use_age=v != "noage")
+        for d in range(n_draws):
+            perm = rng.permutation(len(a))
+            loc, te = perm[:k], perm[k:]
+            preds = {"no fix": p0[te]}
+            b = (np.log(a[loc]) - p0[loc]).mean()
+            preds["output shift, average"] = preds["output shift, 90/90"] = p0[te] + b
+            for name, v in variants.items():
+                cb, m = fits[name]
+                if v == "oracle":
+                    gd = cb.estimate_site(Zt[loc], a[loc])
+                    preds[name] = m.predict(cb.harmonize(Zt[te], gd, scale=True, age=a[te]))
+                else:
+                    preds[name] = _combat_predict(cb, m, Zt[loc], a[loc], Zt[te], v)
+            for name in COMBAT_METHODS:
+                p = preds[name]
+                lo, hi = np.exp(p - q[name]), np.exp(p + q[name])
+                rows.append(dict(site=t, draw=d, method=name,
+                                 mae=np.mean(np.abs(a[te] - np.exp(p))),
+                                 offset=np.mean(np.log(a[te]) - p),
+                                 **_summ(a[te], lo, hi)))
+        print(t, flush=True)
+    return pd.DataFrame(rows)
