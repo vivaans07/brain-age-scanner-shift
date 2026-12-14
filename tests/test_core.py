@@ -122,3 +122,26 @@ def test_combat_removes_known_site_shift():
     assert resid_after < 0.25 * resid_before
     # age signal kept: harmonized features still track age
     assert np.corrcoef(Zh @ beta, np.log(an[10:]))[0, 1] > 0.9
+
+
+def test_combat_plus_shift_removes_leftover_offset():
+    """After location ComBat, shifting by the k-scan mean error leaves no
+    average offset on those scans by construction, and the same shift carries
+    to the rest of the site."""
+    from brainage.deep_experiments import _combat_predict
+    from brainage.harmonize import ComBat
+    from sklearn.linear_model import LinearRegression
+    rng = np.random.default_rng(1)
+    p = 30
+    beta = rng.normal(0, 0.3, p)
+    age = rng.uniform(8, 40, 300); sid = np.repeat([0, 1, 2], 100)
+    Z = np.outer(np.log(age), beta) + rng.normal(0, 0.05, (300, p))
+    cb = ComBat().fit(Z, age, sid)
+    m = LinearRegression().fit(cb.fit_transform(Z, age, sid), np.log(age))
+    an = rng.uniform(10, 30, 60)
+    Zn = np.outer(np.log(an), beta) + rng.normal(0, 0.05, (60, p)) + 0.2
+    k = 10
+    p_shift = _combat_predict(cb, m, Zn[:k], an[:k], Zn[:k], "locshift")
+    assert abs(np.mean(np.log(an[:k]) - p_shift)) < 1e-9
+    p_rest = _combat_predict(cb, m, Zn[:k], an[:k], Zn[k:], "locshift")
+    assert abs(np.mean(np.log(an[k:]) - p_rest)) < 0.1

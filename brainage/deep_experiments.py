@@ -415,6 +415,7 @@ def run_cqr(df, n_draws=50, seed=0, k=K_HEALTHY):
 # ---------------------------------------------------------------------------
 COMBAT_METHODS = ["no fix", "output shift, average", "output shift, 90/90",
                   "ComBat, no age term", "ComBat, location", "ComBat, location + scale",
+                  "ComBat, location + output shift",
                   "ComBat, location + scale, true age (not usable)"]
 
 
@@ -438,6 +439,9 @@ def _combat_predict(cb, m, Zk, ak, Zt, variant):
     p_loc = m.predict(cb.harmonize(Zt, gd))
     if variant in ("loc", "noage"):
         return p_loc
+    if variant == "locshift":
+        # whatever offset the harmonized model still has, measured on the same k scans
+        return p_loc + (np.log(ak) - m.predict(cb.harmonize(Zk, gd))).mean()
     return m.predict(cb.harmonize(Zt, gd, scale=True, age=np.exp(p_loc)))
 
 
@@ -471,6 +475,7 @@ def run_combat(df, n_draws=100, seed=0, k=K_HEALTHY):
     F = feature_columns(df)
     variants = {"ComBat, no age term": "noage", "ComBat, location": "loc",
                 "ComBat, location + scale": "scale",
+                "ComBat, location + output shift": "locshift",
                 "ComBat, location + scale, true age (not usable)": "oracle"}
     rows = []
     for t in targets_of(df):

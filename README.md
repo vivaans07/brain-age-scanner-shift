@@ -40,7 +40,7 @@ Three follow-up questions, written up in plain language in [docs/second_stage.md
 
 - **Would a stronger model fix it?** No. Kernel SVR and gradient boosting fit familiar sites as well as ridge but their error grows about 30% at new sites (ridge: 17%), they shift more and pull harder toward the mean age. Quantile regression (CQR) over-covers the young with intervals 40% wider and still covers adults over 30 less well than the age-corrected inversion. See [docs/model_comparison.md](docs/model_comparison.md).
 
-- **Does ComBat harmonization fix it instead?** With an age term, ComBat from 10 local scans restores average coverage (90%), the same as the output shift, but leaves 7% of the site offset and more error (3.3 vs 2.8 years). Without an age term it erases real age differences: coverage falls to 12% at an adult site. See [docs/combat_harmonization.md](docs/combat_harmonization.md).
+- **Does ComBat harmonization fix it instead?** With an age term, ComBat from 10 local scans restores average coverage (90%), the same as the output shift, but leaves 7% of the site offset and more error (3.3 vs 2.8 years). Without an age term it erases real age differences: coverage falls to 11% at an adult site. ComBat followed by the output shift is the best usable combination: 91.6% average coverage, 75% at the worst site, 10.9-year intervals. See [docs/combat_harmonization.md](docs/combat_harmonization.md).
 
 ![Scan count](results/deep/fig_scan_count.png)
 

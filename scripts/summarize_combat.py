@@ -42,14 +42,14 @@ import matplotlib.pyplot as plt
 
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 show = [m for m in T.index if "not usable" not in m]
-fig, ax = plt.subplots(figsize=(8, 4.2))
+fig, ax = plt.subplots(figsize=(9, 4.6))
 for i, m in enumerate(show):
     v = per[m].values
     x = i + np.random.default_rng(i).uniform(-0.12, 0.12, len(v))
     ax.scatter(x, v, s=22, color="#257de0", edgecolor="white", linewidth=1, zorder=3)
     ax.plot([i - 0.25, i + 0.25], [np.mean(v)] * 2, color="#222", lw=2, zorder=4)
 ax.axhline(90, color="#777", lw=1, ls="--")
-ax.set_xticks(range(len(show)), [m.replace(", ", ",\n") for m in show], fontsize=8)
+ax.set_xticks(range(len(show)), [m.replace(", ", ",\n").replace(" + ", "\n+ ") for m in show], fontsize=8)
 ax.set_ylabel("coverage at each held-out site (%)")
 ax.set_ylim(0, 102)
 ax.set_title("Each dot is one held-out site; black bar is the mean, dashed line the 90% target", fontsize=10, loc="left")

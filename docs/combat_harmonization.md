@@ -23,23 +23,38 @@ Same as the rest of the project: leave one ABIDE site out (17 sites), train on h
 
 | method | coverage | worst site | width | error | offset left at the site |
 |---|---|---|---|---|---|
-| no fix | 84.6% | 58% | 11.3 yrs | 3.4 yrs | 13.0% of age |
-| output shift, average | 90.1% | 70% | 10.2 | 2.8 | 0.6% |
-| output shift, 90/90 | 92.1% | 73% | 11.1 | 2.8 | 0.6% |
-| ComBat, no age term | 84.4% | 12% | 17.8 | 5.3 | 30.0% |
-| ComBat, location | 90.0% | 69% | 11.5 | 3.3 | 7.1% |
-| ComBat, location + scale | 89.8% | 71% | 11.5 | 3.3 | 6.8% |
-| ComBat, location + scale, true age (not usable) | 89.2% | 68% | 12.2 | 3.4 | 7.3% |
+| no fix | 84.7% | 59% | 11.3 yrs | 3.4 yrs | 12.9% of age |
+| output shift, average | 90.1% | 71% | 10.2 | 2.8 | 0.6% |
+| output shift, 90/90 | 92.2% | 73% | 11.2 | 2.8 | 0.6% |
+| ComBat, no age term | 84.5% | 11% | 17.9 | 5.3 | 30.1% |
+| ComBat, location | 90.1% | 70% | 11.5 | 3.3 | 7.2% |
+| ComBat, location + scale | 89.9% | 72% | 11.6 | 3.3 | 6.9% |
+| **ComBat, location + output shift** | **91.6%** | **75%** | **10.9** | **2.9** | **0.6%** |
+| ComBat, location + scale, true age (not usable) | 89.6% | 71% | 12.1 | 3.4 | 7.3% |
+
+(Numbers moved by a tenth or two from the first version of this page because adding a method changed the random draws.)
 
 1. **With an age term, ComBat restores average coverage, but no better than the output shift, and less accurately.** Both reach 90% on average from the same 10 scans. The output shift leaves almost no offset (0.6% of age) and cuts the error to 2.8 years; ComBat leaves 7% and 3.3 years. ComBat aligns each feature's average, but the model's error at a site depends on how all 220 features combine, and per-feature corrections estimated from 10 scans do not add up to removing that combined offset. The output shift corrects the one number that matters directly.
-2. **Without an age term, ComBat breaks.** At SBL, an adult site (median age 36, against 15 for the training pool), it treats the site's older brains as a scanner effect and removes them: coverage falls to 12% there, and the average error across sites rises to 5.3 years. A site with an unusual age mix and only 10 scans cannot separate scanner from age unless age is in the model. This is a known pitfall, and here it is measured as a coverage failure.
+2. **Without an age term, ComBat breaks.** At SBL, an adult site (median age 36, against 15 for the training pool), it treats the site's older brains as a scanner effect and removes them: coverage falls to 11% there, and the average error across sites rises to 5.3 years. A site with an unusual age mix and only 10 scans cannot separate scanner from age unless age is in the model. This is a known pitfall, and here it is measured as a coverage failure.
 3. **Rescaling adds nothing.** Location + scale is no better than location alone, and giving it the true age does not help either, so the plug-in age loses nothing. With 10 scans the per-feature scales are too noisy to be worth estimating.
 4. **No method fixes adults over 30** (about 50% coverage for all of them). That gap comes from the model's pull toward the mean age, which neither harmonization nor a shift addresses. The age-corrected inversion from the second stage is still needed for it.
-5. **Sites disagree on which is better.** ComBat beats the shift at MAX_MUN (79% vs 71%) and loses at SBL and UCLA_1. Running both, ComBat then the output shift on top, is the natural next test.
+5. **Sites disagree on which is better,** so the next test ran both: harmonize with ComBat, then shift the output by whatever error the harmonized model still makes on the same 10 scans.
+
+## Doing both: ComBat, then the output shift
+
+The combination is the best usable method in the table.
+
+- **Coverage and width.** 91.6% on average with the worst site at 75%, at a median width of 10.9 years. That is narrower than the output shift with the 90/90 margin (11.2 years, worst site 73%) and better at the worst site, though its guarantee is the average kind, not 90/90.
+- **It fixes ComBat's failures.** At SBL, the adult site, ComBat alone reaches 69% to 80%; with the shift on top it reaches 100%. The shift removes the 7% offset ComBat leaves behind.
+- **It keeps most of ComBat's wins.** At CALTECH it reaches 80% (shift alone 75%, ComBat alone 74%). At MAX_MUN it reaches 75%, between ComBat alone (80%) and the shift alone (73%).
+- **It loses at UCLA_1** (84% against 93% for the 90/90 shift), where the 10 scans have to pay for two estimates instead of one.
+- **Adults over 30: 65% coverage**, against 57% for the 90/90 shift and 51% for ComBat alone. This is the largest change, but it rests on about 22 adult test scans per draw spread over six sites, most of the gain comes from two of them (PITT and CALTECH), and it is still far below 90%. The age-corrected inversion from the second stage (86%) remains the fix for adults.
+
+Why it helps: ComBat removes the part of the site difference that shows up feature by feature, so the model sees inputs closer to what it was trained on and pulls less toward the mean age at the site. The shift then removes the offset that ComBat cannot see because it is spread across many features at once.
 
 ## What this means for a hospital
 
-If a site already harmonizes with ComBat, include age in the model, and still check coverage on local healthy scans: harmonization does not remove the model's offset. If it does not, the output shift is simpler, needs no change to the trained model and gets lower error from the same 10 scans.
+If a site already harmonizes with ComBat, include age in the model, and still check coverage on local healthy scans: harmonization does not remove the model's offset. If it does not, the output shift alone is simpler and needs no change to the trained model. Where a site can afford both, harmonizing and then shifting gave the best worst-site coverage of any usable method here.
 
 ## Limits
 
